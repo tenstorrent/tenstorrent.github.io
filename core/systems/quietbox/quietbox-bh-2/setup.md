@@ -193,34 +193,71 @@ Network bandwidth is significantly better over wired Ethernet than WiFi, which m
 
 ## Step 6. Update System Software
 
-TT-QuietBox 2 comes pre-installed with the Ubuntu operating system (24.04). Do not upgrade to 26.04 until we add it to the [supported list of operating systems](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems)
+TT-QuietBox 2 comes pre-installed with the Ubuntu operating system (24.04) and the Tenstorrent CLI, `tt`, which installs, updates, and operates the Tenstorrent software on your workstation. Do not upgrade to 26.04 until we add it to the [supported list of operating systems](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems).
 
-**Step 1:** Upon logging in, a Ubuntu Software Updater may offer a prompt that new software has been issued since the latest release. If this prompt appears, updates within 24.04 are fine. Do not upgrade to 26.04. Click “Install Now” to download the latest Ubuntu updates. 
+:::{note}
+The rest of this guide gives only the commands you need to get to a first model. For more detail on each one, see [Installing Tenstorrent Software](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md).
+:::
 
-**Step 2:** To ensure you have the latest system package updates, open a Terminal window by pressing Ctrl+Alt+T and run:
+1. Upon logging in, a Ubuntu Software Updater may offer a prompt that new software has been issued since the latest release. If this prompt appears, updates within 24.04 are fine. Do not upgrade to 26.04. Click “Install Now” to download the latest Ubuntu updates.
+
+2. To ensure you have the latest system package updates, open a Terminal window by pressing Ctrl+Alt+T and run:
 
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
 
-**Step 3:** Install the latest Tenstorrent firmware and system software, which will then trigger a system reboot:
+3. Confirm the Tenstorrent CLI is installed:
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://tenstorrent.ai/install.sh)"
+tt --version
 ```
 
-After the system reboots, log in with `ttuser` and continue to the next step.
+:::{note}
+If the command is not found, install the Tenstorrent CLI by following [Step 1 of Installing Tenstorrent Software](../../../getting-started/README.md#step-1-install-the-tenstorrent-cli), then return here.
+:::
+
+4. Update to the latest stable Tenstorrent firmware and system software:
+
+```bash
+tt update
+```
+
+Enter your password when prompted, and answer **y** when `tt update` asks to confirm the firmware update.
+
+5. Bring `tt` itself up to date, then reboot:
+
+```bash
+tt self update
+sudo reboot
+```
+
+After the system reboots, log in and continue to the next step.
 
 ---
 ## Step 7: Verify System Recognition of Blackhole Cards
 
-To verify all cards are up and running in your TT-QuietBox, launch TT-SMI. This is Tenstorrent's simple command line utility that displays devices, device telemetry and other system information. 
+1. Open a Terminal window and run:
 
-1. In the terminal your shell prompt should read: `(.tenstorrent-venv) ttuser@tt-quietbox:~$`
+```bash
+tt device status
+```
 
-2. Run command `tt-smi` 
+2. You should see four rows, one for each Blackhole chip in your TT-QuietBox 2:
 
-3. Under the “Device Information” pane, you should see an output which lists four recognized accelerators. See the screenshot below for reference.
+```
+                Tenstorrent devices (driver: TT-KMD 2.11.0)
+┏━━━┳━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━┓
+┃ # ┃ Board ┃ Bus ID       ┃ Temp    ┃ Power  ┃ AIClk     ┃ Voltage ┃ DRAM ┃
+┡━━━╇━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━┩
+│ 0 │ p300c │ 0000:01:00.0 │ 43.9 °C │ 31.0 W │ 800.0 MHz │ 0.71 V  │ True │
+│ 1 │ p300c │ 0000:02:00.0 │ 44.4 °C │ 17.0 W │ 800.0 MHz │ 0.71 V  │ True │
+│ 2 │ p300c │ 0000:03:00.0 │ 43.6 °C │ 16.0 W │ 800.0 MHz │ 0.72 V  │ True │
+│ 3 │ p300c │ 0000:04:00.0 │ 45.1 °C │ 16.0 W │ 800.0 MHz │ 0.72 V  │ True │
+└───┴───────┴──────────────┴─────────┴────────┴───────────┴─────────┴──────┘
+```
+
+3. For a live, interactive view, run `tt smi`. This opens TT-SMI, Tenstorrent's command line utility that displays devices, device telemetry and other system information. Press Q on your keyboard to close it.
 
 ```{figure} ./screencap-tt-smi-qb2.jpg
 :width: 80%
@@ -228,10 +265,8 @@ To verify all cards are up and running in your TT-QuietBox, launch TT-SMI. This 
 
 :::{admonition} Important
 :class: caution
-If `.tenstorrent-venv` is not active, or you don’t see all four accelerators listed in the Device Information pane of TT-SMI, please [visit the troubleshooting page.](./support-bh-2.md)
+If you don’t see all four accelerators listed, please [visit the troubleshooting page.](./support-bh-2.md)
 :::
-
-4. Once all cards have been verified, close TT-SMI by pressing Q on your keyboard.
 
 :::{note}
 Setting up your TT-QuietBox 2 for more than one person? {ref}`Follow these steps to set up another user on your TT-QuietBox 2 <qb2-add-new-user>`.
@@ -239,49 +274,39 @@ Setting up your TT-QuietBox 2 for more than one person? {ref}`Follow these steps
 
 ---
 
-## Step 8: Get Access to Model Weights
+## Step 8: Log In to Hugging Face
 
-TT-QuietBox 2 comes pre-installed with [TT-Studio](https://docs.tenstorrent.com/tt-studio/), Tenstorrent's simple web interface for running AI models.
+Tenstorrent software downloads open-source AI model weights from [Hugging Face](https://huggingface.co), a free, open source community for collaborating on AI models and applications. A Hugging Face access token is the security key that allows model weights to be downloaded to your machine. Read more about how user access tokens work in the [Hugging Face documentation](https://huggingface.co/docs/hub/en/security-tokens#how-to-manage-user-access-tokens).
 
 For the most up-to-date list of models supported by TT-QuietBox 2, check the [Developer Hub](https://tenstorrent.com/developers).
-
-TT-Studio uses the Hugging Face API to manage open-source AI model weights and configuration files. Hugging Face is a free, open source community for collaborating on AI models and applications. Hugging Face access tokens are the unique security keys that allow weights from AI models to be downloaded to your machine. Read more about how user access tokens work in the [Hugging Face documentation](https://huggingface.co/docs/hub/en/security-tokens#how-to-manage-user-access-tokens).
 
 :::{note}
 For [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B), the model weights come pre-downloaded onto your TT-QuietBox 2. However, you will still require an access token from Hugging Face to use the model.
 :::
 
-To get access to model weights on Hugging Face, follow these steps:
-
 1. Open a new browser window and navigate to [huggingface.co](https://huggingface.co).
 2. Create or log in to your Hugging Face account.
-3. Create your access token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens). **Copy and securely store the access token** as it is only displayed once and will be needed in the next step.
-4. Some of the models in TT-Studio ([Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) and [Llama-3.3-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct)) require access to be granted by the model developer via the Hugging Face website. For these models, click **Request Access** and read and sign any required community license agreements. 
-
-## Step 9: Launch TT-Studio
-
-1. Open a terminal window and pull the latest from the TT-Studio github repo:
+3. Create your access token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) and copy it. It is only displayed once.
+4. Some models ([Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) and [Llama-3.3-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct), for example) require access to be granted by the model developer via the Hugging Face website. For these models, click **Request Access** and read and sign any required community license agreements.
+5. In a Terminal window, log in and paste your access token when prompted:
 
 ```bash
-cd ~/.local/lib/tt-studio
-git pull
+tt model login
 ```
-2. When the process is complete, run this command in Terminal to open TT-Studio:
+
+## Step 9: Serve Your First Model with TT-Studio
+
+[TT-Studio](https://github.com/tenstorrent/tt-studio) is Tenstorrent's simple web interface for running AI models.
+
+1. In a Terminal window, start TT-Studio with Qwen3-32B:
 
 ```bash
-tt-studio
+tt serve Qwen3-32B --studio
 ```
 
-3. When prompted, paste in your HuggingFace access token from the previous step.
-4. Choose to install dependencies with Docker by entering "Y". It may take a few minutes to build the docker containers. When prompted, enter your sudo password (this is the same password you use to log in to your workstation). Administrative access is required to set up TT-Inference-Server, the engine which runs AI models on Tenstorrent hardware.
-5. The TT-Studio web app will now launch in your default web browser.
-
-```{figure} ./qb2-screenshot-deployment-mode.png
-:width: 80%
-```
-
-6. To get a model running as quickly as possible, select "Single / Multi Model Deployments" and then choose "Qwen3-32B" from the Select Model dropdown. Click "next" and "Deploy".
-7. Once the model is ready, click "Chat" or "API" to interact with the model in realtime. 
+2. The first time you run it, `tt` fetches the latest TT-Studio release and TT-Studio asks you to accept its terms. Setup may take a few minutes.
+3. When the model is ready, `tt` prints the TT-Studio address. Open [http://localhost:3000](http://localhost:3000) in your web browser.
+4. On the **Models Deployed** page, click "Chat" or "API" to interact with the model in realtime.
 
 :::{note}
 Qwen3-32B comes pre-loaded on your TT-QuietBox 2. Downloading other models can take anywhere from a few minutes to a few hours, depending on the size of the model you’ve selected and the speed of your internet connection.

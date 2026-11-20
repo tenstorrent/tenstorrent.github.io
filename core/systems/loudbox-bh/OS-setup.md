@@ -46,7 +46,7 @@ To access the BMC:
 
 ## Step 2: Check for Firmware Update
 
-TT-LoudBox (Blackhole) may need to update firmware before first use. To do this, run `tt-installer`, located at our [tt-installer GitHub repository](https://github.com/tenstorrent/tt-installer/).
+TT-LoudBox (Blackhole) may need to update firmware before first use. You do not need to do this separately: `tt update`, which you run in Step 4, brings the firmware up to the latest stable version along with the rest of the system software.
 
 If a specific firmware version is needed, use the `tt-flash` utility with your specific firmware version path. This is documented on our [tt-flash GitHub repository](https://github.com/tenstorrent/tt-flash).
 
@@ -79,7 +79,7 @@ If you don’t see all eight accelerators listed, please raise a support request
 
 ## Step 4: Installing the Tenstorrent Software Stack
 
-After completing the operating system installation and firmware update, proceed with [Installing the Tenstorrent Software Stack](https://docs.tenstorrent.com/getting-started/README.html).
+After completing the operating system installation, proceed with [Installing the Tenstorrent Software Stack](https://docs.tenstorrent.com/getting-started/README.html).
 
 ## Need Additional Support?
 
