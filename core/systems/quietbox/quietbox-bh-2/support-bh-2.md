@@ -97,6 +97,25 @@ If you have confirmed the above, and your system has been turned off for a long 
 6. Do not turn off the workstation. Please give the system up to 20 minutes to cycle. 
 7. After this time, the connected monitor should prompt you to begin. If it does not, raise a support ticket with us and we'll help troubleshoot.
 
+### Why Is My Screen Blank After an Ubuntu Upgrade?
+If you accepted the "Upgrade available" dialog, your system was upgraded from Ubuntu 24.04 to Ubuntu 26.04. The TT-QuietBox 2 welcome animation is not yet compatible with Ubuntu 26.04, so the screen goes blank after the animation plays. Your data and hardware are not affected. To recover your desktop:
+
+1. Press Ctrl+Alt+F3 to switch to a text console, then log in as `ttuser` with your password.
+2. Disable the welcome animation and restart the login screen:
+
+```bash
+systemctl --user disable tt-hello-world.service
+systemctl --user mask tt-hello-world.service
+sudo systemctl restart gdm
+```
+
+3. Log in from the graphical login screen as usual.
+4. Run `tt-smi -s` to confirm the Tenstorrent driver is working, then run `tt update` to rebuild the tool environments for the new Python version.
+
+:::{warning}
+Ubuntu 26.04 is not yet a [supported operating system](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems) for TT-QuietBox 2. Your system remains usable, but is running outside our tested configuration. We are working on a way to help you downgrade back to Ubuntu 24.04. If you see the "Upgrade available" dialog on another TT-QuietBox 2, select **Don't Upgrade**.
+:::
+
 
 (qb2-add-new-user)=
 ### How Do I Add a New User to My TT-QuietBox 2?
