@@ -366,10 +366,10 @@ Sources: the Apache 2.0 license, acceptable-use policy and published benchmarks 
 ### Quickstart
 
 ```bash
-tt serve jashansinghTT/minimax-h3-blackhole
+tt serve jashansinghTT/minimax-h3-blackhole --profile p300x2
 ```
 
-The default profile is `p150`; the numbers on this page were measured with `--profile p300x2`, the four-chip profile that produces 124-frame clips. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The first start pulls about 180 GB of weights and builds kernels: the first clip finished 2,144 seconds (about 36 minutes) after the command in our run. Later starts reuse the cache.
+The `p300x2` profile uses all four chips and produces 124-frame clips; the numbers on this page were measured with it. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The first start pulls about 180 GB of weights and builds kernels: the first clip finished 2,144 seconds (about 36 minutes) after the command in our run. Later starts reuse the cache.
 
 (minimax-h3-key-numbers)=
 ### Key numbers
