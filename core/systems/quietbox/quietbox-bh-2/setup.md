@@ -275,7 +275,7 @@ Tenstorrent software downloads open-source AI model weights from [Hugging Face](
 To see the models supported on your TT-QuietBox 2, run `tt model list` in a Terminal window.
 
 :::{note}
-For [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B), the model weights come pre-downloaded onto your TT-QuietBox 2, and you can serve it in Step 9 without a Hugging Face access token. You need a token only for gated models on Hugging Face.
+For [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B), the model weights come pre-downloaded onto your TT-QuietBox 2, and you can serve it in Step 9 without logging in. Most other models download their weights from the Hub, and the login is needed even for models that have no license gate.
 :::
 
 1. Open a new browser window and navigate to [huggingface.co](https://huggingface.co).
@@ -298,7 +298,7 @@ tt model login
 tt serve Qwen3-32B --studio
 ```
 
-2. The first time you run it, `tt` fetches the latest TT-Studio release and TT-Studio asks you to accept its terms. Setup may take a few minutes.
+2. The first time you run it, `tt` fetches the latest TT-Studio release, and TT-Studio asks you to accept its terms and offers a `tt-studio` shell shortcut. Setup may take a few minutes.
 3. When the model is ready, `tt` prints a **Web UI** address. Open it in your web browser to reach the [Models Deployed page](http://localhost:3000/models-deployed).
 4. On the **Models Deployed** page, click "Chat" or "API" to interact with the model in realtime.
 
