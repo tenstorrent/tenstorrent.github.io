@@ -293,10 +293,10 @@ Sources: the published GPQA Diamond score and Apache 2.0 license come from [Open
 ### Quickstart
 
 ```bash
-tt serve raahemnabeel/inkling-2-mini
+tt serve raahemnabeel/inkling-2-mini --profile p300x2
 ```
 
-The default profile is `p300`; the numbers on this page were measured with `--profile p300x2`, which uses all four chips for 32 users and a 1,048,576-token context. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `thinkingmachines/Inkling-2-Mini` as the model name in requests. The model was ready 1,057 seconds (about 18 minutes) after the command on its first start in our run.
+The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token context; the numbers on this page were measured with it. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `thinkingmachines/Inkling-2-Mini` as the model name in requests. The model was ready 1,057 seconds (about 18 minutes) after the command on its first start in our run.
 
 (inkling-2-mini-key-numbers)=
 ### Key numbers
