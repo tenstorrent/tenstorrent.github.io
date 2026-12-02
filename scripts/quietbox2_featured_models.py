@@ -287,7 +287,7 @@ def accuracy_fragment(m):
         '<table class="tt-fm-acc"><thead class="tt-fm-sr-only"><tr><th scope="col">Benchmark</th><th scope="col">Scores</th></tr></thead><tbody>',
     ]
     for row in m["accuracy"]:
-        detail = row["about"] + (f"; {row['items']}" if row.get("items") else "")
+        detail = "; ".join(x for x in (row["about"], row.get("items"), row.get("settings")) if x)
         cell = bar_row("Measured", row["measured"], row.get("error"), " tt-fm-bar-tt")
         term = row.get("published_term", "Published")
         if row.get("published") is None:

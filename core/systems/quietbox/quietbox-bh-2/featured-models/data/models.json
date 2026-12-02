@@ -2,8 +2,8 @@
   "qwen3.8-27b": {
     "title": "Qwen3.8-27B",
     "vendor": "Qwen",
-    "context": 147456,
-    "users": 8,
+    "context": 262144,
+    "users": 16,
     "sweep": "qwen3.8-27b-sweep.csv",
     "accuracy": [
       {
@@ -13,7 +13,7 @@
         "items": "28 of 30",
         "published": 96.7,
         "published_error": 3.3,
-        "published_label": "Reference cited by the build card",
+        "published_label": "Reference",
         "source": "card",
         "published_term": "Reference"
       },
@@ -54,16 +54,6 @@
         "source": "card"
       },
       {
-        "name": "GPQA Diamond",
-        "about": "Graduate-level science questions",
-        "measured": 79.8,
-        "error": 2.9,
-        "items": "198 of 198",
-        "published": 89.2,
-        "published_label": "Published by Qwen",
-        "source": "campaign"
-      },
-      {
         "name": "IFBench",
         "about": "Following detailed instructions exactly, loose scoring",
         "measured": 82.0,
@@ -71,7 +61,8 @@
         "items": "300 of 300",
         "published": 79.5,
         "published_label": "Published by Qwen",
-        "source": "campaign"
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, reasoning effort xhigh, 140,000-token reply budget, 8 requests in flight, one sample per item"
       },
       {
         "name": "LiveCodeBench v6",
@@ -81,7 +72,8 @@
         "items": "175 of 175",
         "published": 90.3,
         "published_label": "Published by Qwen",
-        "source": "campaign"
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, reasoning effort xhigh, 140,000-token reply budget, 8 requests in flight, one sample per item"
       }
     ]
   },
@@ -99,7 +91,8 @@
         "items": "27 of 30",
         "published": 89.2,
         "published_label": "Published by Google",
-        "source": "card"
+        "source": "card",
+        "settings": "temperature 1.0, top_p 0.95, top_k 64, thinking on, 24,576-token reply budget"
       },
       {
         "name": "GPQA Diamond",
@@ -108,7 +101,8 @@
         "items": "54 of 60",
         "published": 84.3,
         "published_label": "Published by Google",
-        "source": "card"
+        "source": "card",
+        "settings": "temperature 1.0, top_p 0.95, top_k 64, thinking on, 24,576-token reply budget"
       },
       {
         "name": "GSM8K-100",
@@ -117,7 +111,8 @@
         "items": "98 of 100",
         "published": null,
         "published_label": "Not published by Google",
-        "source": "card"
+        "source": "card",
+        "settings": "temperature 0, thinking off"
       },
       {
         "name": "MMLU-100",
@@ -126,7 +121,8 @@
         "items": "88 of 100",
         "published": null,
         "published_label": "Not published by Google",
-        "source": "card"
+        "source": "card",
+        "settings": "temperature 0, thinking off"
       },
       {
         "name": "4-needle long-context recall",
@@ -163,7 +159,8 @@
         "items": "198 of 198",
         "published": 80.81,
         "published_label": "Published by OpenAI",
-        "source": "campaign"
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 1.0, reasoning at the server default, 120,000-token reply budget, 8 requests in flight, one sample per item"
       },
       {
         "name": "IFBench",
@@ -173,7 +170,8 @@
         "items": "300 of 300",
         "published": null,
         "published_label": "Not published by OpenAI",
-        "source": "campaign"
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 1.0, reasoning at the server default, 120,000-token reply budget, 8 requests in flight, one sample per item"
       },
       {
         "name": "LiveCodeBench v6",
@@ -183,7 +181,8 @@
         "items": "175 of 175",
         "published": null,
         "published_label": "Not published by OpenAI",
-        "source": "campaign"
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 1.0, reasoning at the server default, 120,000-token reply budget, 8 requests in flight, one sample per item"
       }
     ]
   },
@@ -202,7 +201,8 @@
         "items": "198 of 198",
         "published": null,
         "published_label": "Not published by Thinking Machines",
-        "source": "campaign"
+        "source": "campaign",
+        "settings": "temperature 1.0, reasoning at the server default, 240,000-token reply budget, 8 requests in flight, one sample per item"
       },
       {
         "name": "IFBench",
@@ -212,7 +212,8 @@
         "items": "300 of 300",
         "published": null,
         "published_label": "Not published by Thinking Machines",
-        "source": "campaign"
+        "source": "campaign",
+        "settings": "temperature 1.0, reasoning at the server default, 240,000-token reply budget, 8 requests in flight, one sample per item"
       },
       {
         "name": "LiveCodeBench v6",
@@ -222,7 +223,8 @@
         "items": "175 of 175",
         "published": null,
         "published_label": "Not published by Thinking Machines",
-        "source": "campaign"
+        "source": "campaign",
+        "settings": "temperature 1.0, reasoning at the server default, 240,000-token reply budget, 8 requests in flight, one sample per item"
       }
     ]
   },
