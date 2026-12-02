@@ -193,7 +193,11 @@ Network bandwidth is significantly better over wired Ethernet than WiFi, which m
 
 ## Step 6. Update System Software
 
-TT-QuietBox 2 comes pre-installed with the Ubuntu operating system (24.04) and the Tenstorrent CLI, `tt`, which installs, updates, and operates the Tenstorrent software on your workstation. Do not upgrade to 26.04 until we add it to the [supported list of operating systems](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems).
+TT-QuietBox 2 comes pre-installed with the Ubuntu operating system (24.04) and the Tenstorrent CLI, `tt`, which installs, updates, and operates the Tenstorrent software on your workstation.
+
+:::{warning}
+Do not upgrade to Ubuntu 26.04 until we add it to the [supported list of operating systems](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems). If the Ubuntu Software Updater offers the upgrade when you log in, decline it.
+:::
 
 :::{note}
 The rest of this guide gives only the commands you need to get to a first model. For more detail on each one, see [Installing Tenstorrent Software](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md).
