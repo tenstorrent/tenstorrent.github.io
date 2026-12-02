@@ -18,8 +18,6 @@ myst:
 
 These are the models we would run first on a new TT-QuietBox<sup>®</sup> 2 (Blackhole<sup>®</sup>). Each one is set up for the system and starts with a single command, so you can pick one and put it to work on your own projects.
 
-Every number on this page was measured on a TT-QuietBox 2 with two Blackhole p300c cards (four Blackhole chips), or comes from the source named next to it.
-
 ## Get started
 
 Three of the models here run through the Tenstorrent CLI, `tt`. Install it, then bring your system software up to date. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line.
