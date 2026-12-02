@@ -369,6 +369,17 @@ Sources: the Apache 2.0 license, acceptable-use policy and published benchmarks 
 tt serve jashansinghTT/minimax-h3-blackhole --profile p300x2
 ```
 
+Then generate a clip:
+
+```bash
+curl -s localhost:20000/v1/health
+ID=$(curl -s localhost:20000/v1/videos/generations -H 'Content-Type: application/json' \
+  -d '{"prompt":"a red fox trotting through fresh snow at dawn, crisp footsteps crunching","seed":7}' \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+until [ "$(curl -s localhost:20000/v1/videos/generations/$ID | python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])')" = completed ]; do sleep 5; done
+curl -s localhost:20000/v1/videos/generations/$ID/download -o fox.mp4
+```
+
 The `p300x2` profile uses all four chips and produces 124-frame clips; the numbers on this page were measured with it. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The first start pulls about 180 GB of weights and builds kernels; expect about 36 minutes before the first clip. Later starts reuse the cache.
 
 (minimax-h3-key-numbers)=
