@@ -66,7 +66,7 @@ One QSFP-DD cable will need to be connected to **Port 2** on the cards in **Slot
 
 :::{admonition} Note on Multi-Card/Server Setups
 :class: important
-TT-LoudBox (Wormhole) comes with its topology already configured. However, Wormhole cards can be configured for custom Ethernet routing. If you would like to setup a custom topology, please use the [TT-Topology command utility](https://github.com/tenstorrent/tt-topology/blob/main/README.md) for the setup of multi-card configurations.
+TT-LoudBox (Wormhole) is cabled for a mesh topology, but the cards can arrive, or come back from a firmware update, without the mesh configured. After installing the software, run `tt-topology -ls`; if it does not report `Mesh`, follow [Step 4 of Installing Tenstorrent Software](../../getting-started/README.md#step-4-wormhole-only-configure-the-mesh-topology). Wormhole cards can be configured for custom Ethernet routing. If you would like to setup a custom topology, please use the [TT-Topology command utility](https://github.com/tenstorrent/tt-topology/blob/main/README.md) for the setup of multi-card configurations.
 :::
 
 ### Environment Specifications

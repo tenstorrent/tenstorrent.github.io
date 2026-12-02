@@ -615,14 +615,19 @@ canvas.qb2-chip-canvas {
     </thead>
     <tbody>
       <tr>
+        <td><a href="https://github.com/tenstorrent/tt-cli">Tenstorrent CLI</a></td>
+        <td>The starting point for operating your TT-QuietBox 2 &mdash; updates the system software, serves models, and launches apps on top of them</td>
+        <td>Pre-installed: run <code>tt</code></td>
+      </tr>
+      <tr>
         <td>TT-SMI</td>
         <td>Hardware status and telemetry snapshot</td>
-        <td>Pre-installed: run <code>tt-smi</code></td>
+        <td>Pre-installed: run <code>tt smi</code></td>
       </tr>
       <tr>
         <td><a href="https://github.com/tenstorrent/tt-studio">TT-Studio</a></td>
         <td>Web GUI for deploying and chatting with AI models &mdash; handles all setup automatically, deploy models in one click. Gated models (e.g. Llama) require a <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Hugging Face token</a>.</td>
-        <td>Pre-installed: run <code>tt-studio</code></td>
+        <td>Pre-installed: run <code>tt serve --studio</code></td>
       </tr>
       <tr>
         <td>TT-Inference-Server</td>
@@ -665,7 +670,7 @@ canvas.qb2-chip-canvas {
   <!-- ===== NOTE BAR ===== -->
   <div class="qb2-note-bar">
     <strong>Hardware setup not finished?</strong> Start with the
-    <a href="setup.html">setup guide</a> &mdash; unboxing, first login, verifying chips with tt-smi, and launching your first model.
+    <a href="setup.html">setup guide</a> &mdash; unboxing, first login, verifying chips with <code>tt device status</code>, and serving your first model with the Tenstorrent CLI and TT-Studio.
     Need help? <a href="https://tenstorrent.com/support">Raise a support request.</a>
   </div>
   <div class="qb2-note-bar" style="margin-top:8px">

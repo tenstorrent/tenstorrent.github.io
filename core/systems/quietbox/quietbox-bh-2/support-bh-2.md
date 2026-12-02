@@ -3,12 +3,18 @@
 ## Hardware and Software Details
 
 ### What Software Can I Run Out of the Box on My TT-QuietBox 2?
-TT-QuietBox 2 ships with Ubuntu 24.04 and has the Tenstorrent open source software stack preinstalled. Do not upgrade to Ubuntu 26.04 until we add it to the [supported list of operating systems](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems) You can run models right away through TT-Studio, our simple web interface, or perform more custom model deployments through the TT-Inference Server, TT-Metalium, and TT-Forge SDKs.
+TT-QuietBox 2 ships with Ubuntu 24.04 and has the Tenstorrent open source software stack preinstalled. Do not upgrade to Ubuntu 26.04 until we add it to the [supported list of operating systems](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems). The Tenstorrent CLI, `tt`, is the starting point: it keeps the system software up to date, serves models, and launches apps on top of them. You can run models right away with `tt serve`, or through TT-Studio, our simple web interface, or perform more custom model deployments through the TT-Inference Server, TT-Metalium, and TT-Forge SDKs.
 
 You still have full access to Ubuntu, so you can install your own development tools, libraries, and workflows on top, if you prefer more customization.
 
 ### What Models Can the TT-QuietBox 2 Run Out of the Box?
-The full list of supported and validated models is available on the [Tenstorrent Developer Hub](https://tenstorrent.com/developers). In the models catalog, filter by “TT-QuietBox 2” to see all currently supported models for this system.
+To see the models validated for your TT-QuietBox 2, open a Terminal window and run:
+
+```bash
+tt model list
+```
+
+The list is filtered to the hardware `tt` detects. `tt model info <model>` reports what a model needs, and `tt serve <model>` runs it. For more information, see [Serve Models](../../../getting-started/serve-models.md#step-1-choose-a-model).
 
 Don’t see your model supported? Submit a support ticket to chat with us. We may be able to help you bring your model up using the Tenstorrent software stack or point you to ongoing work.
 
@@ -124,16 +130,15 @@ You can add additional users to your TT-QuietBox 2 and install the necessary Ten
 1. Create the new user from **Ubuntu Settings > Users > Add New User**.
 2. Ensure the new user is given **Administrator** privileges.
 3. Log out, then log back in as the new user.
-4. Open a Terminal window by pressing Ctrl+Alt+T and run the following commands, which will install the Tenstorrent software stack.
+4. Open a Terminal window by pressing Ctrl+Alt+T and install the Tenstorrent CLI for the new user by following [Step 1 of Installing Tenstorrent Software](../../../getting-started/README.md#step-1-install-the-tenstorrent-cli).
+5. Add the user to the `docker` group, then set up the Tenstorrent software for them:
 
 ```bash
 sudo usermod -aG docker $USER
-newgrp docker
-
-/bin/bash -c "$(curl -fsSL https://tenstorrent.ai/install.sh)"
+tt update
 ```
-5. Reboot the machine to ensure the user has been added to the docker group.
-6. If you'd like to use the pre-downloaded Qwen3-32B model with this new user, copy the model files to their home directory:
+6. Reboot the machine to ensure the user has been added to the docker group.
+7. If you'd like to use the pre-downloaded Qwen3-32B model with this new user, copy the model files to their home directory:
 
 ```bash
 mkdir -p ~/data/tt-cache
@@ -141,7 +146,7 @@ sudo cp -r /home/ttuser/data/tt-cache/volume_id_tt_transformers-Qwen3-32B-vqb2_l
 sudo chown -R $USER:$USER /home/$USER/data/tt-cache/volume_id_tt_transformers-Qwen3-32B-vqb2_launch/
 sudo chmod -R o+rwX /home/$USER/data/tt-cache/volume_id_tt_transformers-Qwen3-32B-vqb2_launch
 ```
-7. Continue the software setup in the TT-QuietBox 2 setup guide at [Step 8: Get Access to Model Weights](./setup.md#step-8-get-access-to-model-weights).
+8. Continue the software setup in the TT-QuietBox 2 setup guide at [Step 8: Log In to Hugging Face](./setup.md#step-8-log-in-to-hugging-face).
 
 ### What Should I Do If Docker Crashes on My TT-QuietBox 2?
 Sometimes there are issues with the system-level Docker installation and the Tenstorrent software stack that are most easily solved by uninstalling and reinstalling Docker. While Docker comes pre-installed on your TT-QuietBox 2, you may run into a situation where Docker crashes unexpectedly when running TT-Studio or other applications. The quickest fix is to follow the instructions on the Docker website to [uninstall and reinstall the latest Docker Engine](https://docs.docker.com/engine/install/ubuntu/).
