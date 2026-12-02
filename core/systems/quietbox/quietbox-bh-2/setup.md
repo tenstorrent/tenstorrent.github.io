@@ -199,15 +199,7 @@ TT-QuietBox 2 comes pre-installed with the Ubuntu operating system (24.04) and t
 The rest of this guide gives only the commands you need to get to a first model. For more detail on each one, see [Installing Tenstorrent Software](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md).
 :::
 
-1. Upon logging in, a Ubuntu Software Updater may offer a prompt that new software has been issued since the latest release. If this prompt appears, updates within 24.04 are fine. Do not upgrade to 26.04. Click “Install Now” to download the latest Ubuntu updates.
-
-2. To ensure you have the latest system package updates, open a Terminal window by pressing Ctrl+Alt+T and run:
-
-```bash
-sudo apt update && sudo apt upgrade -y
-```
-
-3. Confirm the Tenstorrent CLI is installed:
+1. Open a Terminal window by pressing Ctrl+Alt+T and confirm the Tenstorrent CLI is installed:
 
 ```bash
 tt --version
@@ -217,13 +209,13 @@ tt --version
 If the command is not found, install the Tenstorrent CLI by following [Step 1 of Installing Tenstorrent Software](../../../getting-started/README.md#step-1-install-the-tenstorrent-cli), then return here.
 :::
 
-4. Update to the latest stable Tenstorrent firmware and system software. Enter your password when prompted, and answer **y** when `tt update` asks to confirm the firmware update:
+2. Update to the latest stable Tenstorrent firmware and system software. Enter your password when prompted, and answer **y** when `tt update` asks to confirm the firmware update:
 
 ```bash
 tt update
 ```
 
-5. Bring `tt` itself up to date, then reboot:
+3. Bring `tt` itself up to date, then reboot:
 
 ```bash
 tt self update
