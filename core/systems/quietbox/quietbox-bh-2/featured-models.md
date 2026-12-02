@@ -400,7 +400,7 @@ Sources: the license terms come from [MiniMax's model card](https://huggingface.
 
 ## More models
 
-We add models here as we finish measuring them. To see everything that runs on your system today, run `tt model list`. See also the [TT-QuietBox 2 product page](https://tenstorrent.com/hardware/tt-quietbox#quietbox2), [all supported models](https://tenstorrent.com/developers#models) and the [TT-QuietBox 2 documentation](index.rst).
+We add models here as we finish measuring them. To see everything that runs on your system today, run `tt model list`. See also the [TT-QuietBox 2 product page](https://tenstorrent.com/hardware/tt-quietbox#quietbox2) and the [TT-QuietBox 2 documentation](index.rst).
 
 ```{raw} html
 :file: featured-models/script.html
