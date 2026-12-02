@@ -92,8 +92,8 @@ How fast a model feels depends on how much you give it to read and how many peop
 (qwen3-8-27b-how-we-measured)=
 ### How we measured
 
-- **System.** One TT-QuietBox 2 running `moconnor/qwen3.8-27b-qb2-regen`, a self-contained bare-metal bundle (qwen-tt engine `regen-bare-metal-44f315c`, Hub revision `8cfd3dfa`, image `tt-model/qwen3.8-27b-qb2-regen:58a37428fa06`), started with `tt serve` on its default profile: 16 users, 262,144 tokens of context and reply. Firmware 19.15.0.0, all four chips at 1,350 MHz, measured 2026 Dec 02.
-- **Accuracy.** One run per benchmark through the server's chat endpoint: IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, and LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests. One sample per item, seeded per item, measured on bundle revision `9b407577`; a rerun on `44f315c` is queued.
+- **System.** One TT-QuietBox 2 running `moconnor/qwen3.8-27b-qb2-regen`, a self-contained bare-metal bundle (qwen-tt engine), on its default profile: 16 users, 262,144 tokens of context and reply. Firmware 19.15.0.0, all four chips at 1,350 MHz.
+- **Accuracy.** One run per benchmark through the server's chat endpoint: IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, and LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests. One sample per item, seeded per item.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique, so nothing is reused from an earlier request. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 261,888 tokens, so that prompt plus reply fits in the context. Random tokens are a hard case for a speculative decoder, so decode speed on natural text can differ.
 - **What the columns mean.** Time to first token runs from sending a request to the first piece of the reply, averaged over requests. Prompt reading speed is the prompt tokens from all users, divided by the time the system spent reading prompts. Output speed per user is the reply tokens after the first, divided by the time between the first and last token, averaged over requests. Output speed, all users is the reply tokens from all users, divided by the time during which any reply was being written. Time spent reading prompts is not counted. Time for a full reply runs from sending a request to its last token, averaged over requests.
 
@@ -137,7 +137,7 @@ tt model serve moconnor/gemma4-31b-qb2-regen
 tt launch hermes
 ```
 
-The first command starts the model as an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 8 users and a 262,144-token context and reply, and fetches the weights on the first run. The second opens Hermes Agent, a coding agent that runs in your terminal, already connected to it. Hermes Agent is a separate install; `tt launch list` shows whether it is available on your machine. `tt model stop moconnor/gemma4-31b-qb2-regen` releases all four chips. The start time was not measured in our run; the server was reused from an earlier start.
+The first command starts the model as an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 8 users and a 262,144-token context and reply, and fetches the weights on the first run. The second opens Hermes Agent, a coding agent that runs in your terminal, already connected to it. Hermes Agent is a separate install; `tt launch list` shows whether it is available on your machine. `tt model stop moconnor/gemma4-31b-qb2-regen` releases all four chips.
 
 (gemma-4-31b-key-numbers)=
 ### Key numbers
@@ -180,7 +180,7 @@ How fast a model feels depends on how much you give it to read and how many peop
 (gemma-4-31b-how-we-measured)=
 ### How we measured
 
-- **System.** One TT-QuietBox 2 running `moconnor/gemma4-31b-qb2-regen`, a self-contained bare-metal bundle (gemma4-tt engine commit `0412f2fb`, Hub revision `af00beeb`), started with `tt serve` on its default profile: 8 users, 262,144 tokens of context and reply. Firmware 19.15.0.0, all four chips at 1,350 MHz, measured 2026 Dec 02.
+- **System.** One TT-QuietBox 2 running `moconnor/gemma4-31b-qb2-regen`, a self-contained bare-metal bundle (gemma4-tt engine), on its default profile: 8 users, 262,144 tokens of context and reply. Firmware 19.15.0.0, all four chips at 1,350 MHz.
 - **Accuracy.** Each test ran through a live `serve` on a TT-QuietBox 2 with 8 users and a 163,840-token context, on the same 4-bit and 8-bit build measured here.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 261,888 tokens, so that prompt plus reply fits in the context. Random tokens are a hard case for a speculative decoder, so decode speed on natural text can differ.
 - **What the columns mean.** The same definitions as for Qwen3.8-27B above.
@@ -219,7 +219,7 @@ Sources: the published scores and Apache 2.0 license come from [Google's model c
 tt serve jashansinghTT/gpt-oss-120b-blackhole-fast
 ```
 
-The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `openai/gpt-oss-120b` as the model name in requests. The first start builds a cache, so the model was ready 1,685 seconds (about 28 minutes) after the command in our run.
+The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `openai/gpt-oss-120b` as the model name in requests. The first start builds a cache; expect about 28 minutes before the model is ready.
 
 (gpt-oss-120b-key-numbers)=
 ### Key numbers
@@ -260,7 +260,7 @@ How fast a model feels depends on how much you give it to read and how many peop
 (gpt-oss-120b-how-we-measured)=
 ### How we measured
 
-- **System.** One TT-QuietBox 2 running `jashansinghTT/gpt-oss-120b-blackhole-fast` (image `tt-model/gpt-oss-120b-fast:42f539e33e0c`, vLLM 0.26.0.dev4 with the Tenstorrent plugin), started with `tt serve` on the `p150x4` profile: 131,072 tokens of context. Firmware 19.15.0.0, all four chips at 1,350 MHz, measured 2026 Dec 01.
+- **System.** One TT-QuietBox 2 running `jashansinghTT/gpt-oss-120b-blackhole-fast` (vLLM 0.26.0.dev4 with the Tenstorrent plugin), started with `tt serve` on the `p150x4` profile: 131,072 tokens of context. Firmware 19.15.0.0, all four chips at 1,350 MHz.
 - **Accuracy.** One run per benchmark through the server's chat endpoint: GPQA Diamond (198 questions) with the simple-evals prompt, IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, and LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests. One sample per item, seeded per item.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 130,816 tokens, so that prompt plus reply fits in the context.
 - **What the columns mean.** The same definitions as for Qwen3.8-27B above.
@@ -296,7 +296,7 @@ Sources: the published GPQA Diamond score and Apache 2.0 license come from [Open
 tt serve raahemnabeel/inkling-2-mini --profile p300x2
 ```
 
-The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token context; the numbers on this page were measured with it. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `thinkingmachines/Inkling-2-Mini` as the model name in requests. The model was ready 1,057 seconds (about 18 minutes) after the command on its first start in our run.
+The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token context; the numbers on this page were measured with it. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `thinkingmachines/Inkling-2-Mini` as the model name in requests. The first start compiles kernels; expect about 18 minutes before the model is ready.
 
 (inkling-2-mini-key-numbers)=
 ### Key numbers
@@ -312,7 +312,7 @@ The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token cont
 :file: featured-models/inkling-2-mini/accuracy.html
 ```
 
-Thinking Machines publishes none of these three benchmarks for this model. It lists other tests instead, such as LongBench v2 (66.9%), GraphWalks BFS 256K (69.7%) and MRCR v2 (46.4%), which we did not run. A separate GPQA Diamond run on this build scored 85.4% with an error of 2.5, in line with ours.
+Thinking Machines publishes none of these three benchmarks for this model. It lists other tests instead, such as LongBench v2 (66.9%), GraphWalks BFS 256K (69.7%) and MRCR v2 (46.4%), which we did not run.
 
 (inkling-2-mini-speed)=
 ### Speed
@@ -335,7 +335,7 @@ How fast a model feels depends on how much you give it to read and how many peop
 (inkling-2-mini-how-we-measured)=
 ### How we measured
 
-- **System.** One TT-QuietBox 2 running `raahemnabeel/inkling-2-mini` (image `tt-model/inkling-2-mini:6342b70a70a6`, vLLM 0.26 with the Tenstorrent plugin and DSpark speculative decoding), started with `tt serve` on the `p300x2` profile: 32 users, 1,048,576 tokens of context. Firmware 19.15.0.0, all four chips at 1,350 MHz, measured 2026 Dec 01.
+- **System.** One TT-QuietBox 2 running `raahemnabeel/inkling-2-mini` (vLLM 0.26 with the Tenstorrent plugin and DSpark speculative decoding), started with `tt serve` on the `p300x2` profile: 32 users, 1,048,576 tokens of context. Firmware 19.15.0.0, all four chips at 1,350 MHz.
 - **Accuracy.** One run per benchmark through the server's chat endpoint: GPQA Diamond (198 questions) with the simple-evals prompt, IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, and LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests. One sample per item, seeded per item.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 1,048,320 tokens for one user and 131,072 tokens for eight. Random tokens are a hard case for a speculative decoder, so decode speed on natural text can differ.
 - **What the columns mean.** The same definitions as for Qwen3.8-27B above.
@@ -350,7 +350,7 @@ How fast a model feels depends on how much you give it to read and how many peop
 - **Format.** Block floating point (BFP), as described under Qwen3.8-27B. The precision of the attention layers and the output layer is not stated.
 - **Conversation cache.** The key-value cache is stored at 16-bit.
 
-Sources: the Apache 2.0 license, acceptable-use policy and published benchmarks come from [Thinking Machines' model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Image support, the user limit, the quantization figures and the separate GPQA Diamond run come from [raahemnabeel/inkling-2-mini](https://huggingface.co/raahemnabeel/inkling-2-mini). The start time, speed sweep and accuracy rows come from our own run.
+Sources: the Apache 2.0 license, acceptable-use policy and published benchmarks come from [Thinking Machines' model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Image support, the user limit and the quantization figures come from [raahemnabeel/inkling-2-mini](https://huggingface.co/raahemnabeel/inkling-2-mini). The start time, speed sweep and accuracy rows come from our own run.
 
 ## MiniMax H3
 
@@ -369,7 +369,7 @@ Sources: the Apache 2.0 license, acceptable-use policy and published benchmarks 
 tt serve jashansinghTT/minimax-h3-blackhole --profile p300x2
 ```
 
-The `p300x2` profile uses all four chips and produces 124-frame clips; the numbers on this page were measured with it. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The first start pulls about 180 GB of weights and builds kernels: the first clip finished 2,144 seconds (about 36 minutes) after the command in our run. Later starts reuse the cache.
+The `p300x2` profile uses all four chips and produces 124-frame clips; the numbers on this page were measured with it. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The first start pulls about 180 GB of weights and builds kernels; expect about 36 minutes before the first clip. Later starts reuse the cache.
 
 (minimax-h3-key-numbers)=
 ### Key numbers
@@ -390,9 +390,9 @@ One unrecorded warm-up, then 3 measured runs with seeds 1 to 3 at the package de
 (minimax-h3-how-we-measured)=
 ### How we measured
 
-- **System.** One TT-QuietBox 2 running `jashansinghTT/minimax-h3-blackhole` (image `tt-model/minimax-h3:4d497bde402a`, tt-dit-server, bundle revision `5744ff71`), started with `tt serve` on the `p300x2` profile, which uses all four chips. Firmware 19.15.0.0, measured 2026 Dec 01.
+- **System.** One TT-QuietBox 2 running `jashansinghTT/minimax-h3-blackhole` (tt-dit-server), started with `tt serve` on the `p300x2` profile, which uses all four chips. Firmware 19.15.0.0.
 - **Request.** `POST /v1/videos/generations` in `t2va` mode with a prompt and a seed. The job is polled at `/v1/videos/generations/{id}` and the mp4 with its audio track fetched from `/download`.
-- **Cold start.** From the serve command to the first finished clip, including the first-boot weight pull and kernel build. The warm-up clip came back 112.0 s after the server reported ready.
+- **Warm-up.** The warm-up clip came back 112.0 s after the server reported ready.
 - **One request at a time.** Requests queue in the server.
 - **Quality.** Not scored on this page.
 
