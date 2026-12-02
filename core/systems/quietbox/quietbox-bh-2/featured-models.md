@@ -396,11 +396,6 @@ One unrecorded warm-up, then 3 measured runs with seeds 1 to 3 at the package de
 - **One request at a time.** Requests queue in the server.
 - **Quality.** Not scored on this page.
 
-(minimax-h3-quantization-details)=
-### Quantization details
-
-The number formats used by this package are not published.
-
 Sources: the license terms come from [MiniMax's model card](https://huggingface.co/MiniMaxAI/MiniMax-H3). The adapter, step count, resolution and frame count come from [jashansinghTT/minimax-h3-blackhole](https://huggingface.co/jashansinghTT/minimax-h3-blackhole). The timings come from our own run.
 
 ## More models
