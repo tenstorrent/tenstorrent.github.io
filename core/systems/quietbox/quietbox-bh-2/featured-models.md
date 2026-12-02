@@ -57,7 +57,7 @@ tt-model pull moconnor/qwen3.8-27b-qb2-regen --with-weights
 tt-model serve moconnor/qwen3.8-27b-qb2-regen
 ```
 
-The first command pulls the bundle and its pre-quantized weights. The second starts an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 16 users and a 262,144-token context and reply. `tt-model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. With the weights already downloaded, the model was ready 88 seconds after the serve command in our run.
+The first command pulls the bundle and its pre-quantized weights. The second starts an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 16 users and a 262,144-token context and reply. `tt-model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. After the weights are downloaded, expect around 90 seconds for the model to be ready.
 
 (qwen3-8-27b-key-numbers)=
 ### Key numbers
