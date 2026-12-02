@@ -304,7 +304,6 @@ def minimax_fragments(m):
         tile("Time per clip", f"{m['median_s']:.1f} s", f"median wall time of {len(m['runs']) - 1} seeded runs"),
         tile("Clip length", f"{m['clip_s']:.1f} s", f"{m['frames']} frames at {m['fps']} fps, {m['resolution']}, stereo audio"),
         tile("Warm-up clip", f"{m['warm_up_s']:.1f} s", "first request after the server reported ready"),
-        tile("First clip after serve start", f"{m['first_clip_s']:,} s", "first boot, including the weight download and kernel build"),
     ]
     stats = '<div class="tt-fm-stats">' + "".join(tiles) + "</div>\n"
     body = "".join(
