@@ -282,7 +282,7 @@ For [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B), the model weights come p
 2. Create or log in to your Hugging Face account.
 3. Create your access token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) and copy it. It is only displayed once.
 4. Some models ([Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) and [Llama-3.3-70B-Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct), for example) require access to be granted by the model developer via the Hugging Face website. For these models, click **Request Access** and read and sign any required community license agreements.
-5. In a Terminal window, log in and paste your access token when prompted:
+5. In a Terminal window, run the command below. When it asks how you would like to log in, use the arrow keys to select **Paste an access token** and press Enter, then paste your token and press Enter again. The token is not displayed as you paste it. When the login succeeds, `tt` prints `Logged in as` followed by your Hugging Face username.
 
 ```bash
 tt model login
