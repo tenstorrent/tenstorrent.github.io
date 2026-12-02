@@ -20,22 +20,14 @@ These are the models we would run first on a new TT-QuietBox<sup>®</sup> 2 (Bla
 
 ## Get started
 
-Three of the models here run through the Tenstorrent CLI, `tt`. Install it, then bring your system software up to date. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line.
+Every model here runs through the Tenstorrent CLI, `tt`. Install it, then bring your system software up to date. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line.
 
 ```bash
 uv tool install tenstorrent
 tt update
 ```
 
-Qwen3.8-27B and Gemma 4 31B run through `tt-model`, the command line tool of [tt-model-manager](https://github.com/tenstorrent/tt-model-manager). It is not on PyPI; install it from a clone:
-
-```bash
-git clone https://github.com/tenstorrent/tt-model-manager && cd tt-model-manager
-python -m venv .venv && source .venv/bin/activate
-pip install -e .
-```
-
-Either tool downloads the model and serves it on your machine on port 20000. If a download asks you to sign in to Hugging Face, where the model files are hosted, run `tt model login`, or `tt-model login` for the two `tt-model` bundles. The [install guide](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md) cover the `tt` steps in detail.
+From there, `tt serve <model>` or `tt model serve <model>` downloads the model and serves it on your machine on port 20000. If a download asks you to sign in to Hugging Face, where the model files are hosted, run `tt model login`. The [install guide](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md) cover both steps in detail.
 
 ## Qwen3.8-27B
 
@@ -51,11 +43,11 @@ Either tool downloads the model and serves it on your machine on port 20000. If 
 ### Quickstart
 
 ```bash
-tt-model pull moconnor/qwen3.8-27b-qb2-regen --with-weights
-tt-model serve moconnor/qwen3.8-27b-qb2-regen
+tt model serve moconnor/qwen3.8-27b-qb2-regen
+tt launch qwencode
 ```
 
-The first command pulls the bundle and its pre-quantized weights. The second starts an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 16 users and a 262,144-token context and reply. `tt-model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. After the weights are downloaded, expect around 90 seconds for the model to be ready.
+The first command starts the model as an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 16 users and a 262,144-token context and reply, and fetches the weights on the first run. The second opens [Qwen Code](https://github.com/QwenLM/qwen-code), a coding agent that runs in your terminal, already connected to it. Qwen Code is a separate install: with Node.js 22 or newer, run `npm install -g @qwen-code/qwen-code` once. `tt model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. After the weights are downloaded, expect around 90 seconds for the model to be ready.
 
 (qwen3-8-27b-key-numbers)=
 ### Key numbers
@@ -141,11 +133,11 @@ Sources: the published scores and Apache 2.0 license come from [Qwen's model car
 ### Quickstart
 
 ```bash
-tt-model pull moconnor/gemma4-31b-qb2-regen --with-weights
-tt-model serve moconnor/gemma4-31b-qb2-regen
+tt model serve moconnor/gemma4-31b-qb2-regen
+tt launch hermes
 ```
 
-The first command pulls the bundle and its pre-quantized weights. The second starts an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 8 users and a 262,144-token context and reply. `tt-model stop moconnor/gemma4-31b-qb2-regen` releases all four chips. The start time was not measured in our run; the server was reused from an earlier start.
+The first command starts the model as an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 8 users and a 262,144-token context and reply, and fetches the weights on the first run. The second opens Hermes Agent, a coding agent that runs in your terminal, already connected to it. Hermes Agent is a separate install; `tt launch list` shows whether it is available on your machine. `tt model stop moconnor/gemma4-31b-qb2-regen` releases all four chips. The start time was not measured in our run; the server was reused from an earlier start.
 
 (gemma-4-31b-key-numbers)=
 ### Key numbers
@@ -227,7 +219,7 @@ Sources: the published scores and Apache 2.0 license come from [Google's model c
 tt serve jashansinghTT/gpt-oss-120b-blackhole-fast
 ```
 
-Without the `tt` CLI: `tt-model serve jashansinghTT/gpt-oss-120b-blackhole-fast`. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `openai/gpt-oss-120b` as the model name in requests. The first start builds a cache, so the model was ready 1,685 seconds (about 28 minutes) after the command in our run.
+The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `openai/gpt-oss-120b` as the model name in requests. The first start builds a cache, so the model was ready 1,685 seconds (about 28 minutes) after the command in our run.
 
 (gpt-oss-120b-key-numbers)=
 ### Key numbers
@@ -304,7 +296,7 @@ Sources: the published GPQA Diamond score and Apache 2.0 license come from [Open
 tt serve raahemnabeel/inkling-2-mini
 ```
 
-Without the `tt` CLI: `tt-model serve raahemnabeel/inkling-2-mini`. The default profile is `p300`; the numbers on this page were measured with `--profile p300x2`, which uses all four chips for 32 users and a 1,048,576-token context. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `thinkingmachines/Inkling-2-Mini` as the model name in requests. The model was ready 1,057 seconds (about 18 minutes) after the command on its first start in our run.
+The default profile is `p300`; the numbers on this page were measured with `--profile p300x2`, which uses all four chips for 32 users and a 1,048,576-token context. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `thinkingmachines/Inkling-2-Mini` as the model name in requests. The model was ready 1,057 seconds (about 18 minutes) after the command on its first start in our run.
 
 (inkling-2-mini-key-numbers)=
 ### Key numbers
@@ -377,7 +369,7 @@ Sources: the Apache 2.0 license, acceptable-use policy and published benchmarks 
 tt serve jashansinghTT/minimax-h3-blackhole
 ```
 
-Without the `tt` CLI: `tt-model serve jashansinghTT/minimax-h3-blackhole`. The default profile is `p150`; the numbers on this page were measured with `--profile p300x2`, the four-chip profile that produces 124-frame clips. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The first start pulls about 180 GB of weights and builds kernels: the first clip finished 2,144 seconds (about 36 minutes) after the command in our run. Later starts reuse the cache.
+The default profile is `p150`; the numbers on this page were measured with `--profile p300x2`, the four-chip profile that produces 124-frame clips. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The first start pulls about 180 GB of weights and builds kernels: the first clip finished 2,144 seconds (about 36 minutes) after the command in our run. Later starts reuse the cache.
 
 (minimax-h3-key-numbers)=
 ### Key numbers
