@@ -217,13 +217,11 @@ tt --version
 If the command is not found, install the Tenstorrent CLI by following [Step 1 of Installing Tenstorrent Software](../../../getting-started/README.md#step-1-install-the-tenstorrent-cli), then return here.
 :::
 
-4. Update to the latest stable Tenstorrent firmware and system software:
+4. Update to the latest stable Tenstorrent firmware and system software. Enter your password when prompted, and answer **y** when `tt update` asks to confirm the firmware update:
 
 ```bash
 tt update
 ```
-
-Enter your password when prompted, and answer **y** when `tt update` asks to confirm the firmware update.
 
 5. Bring `tt` itself up to date, then reboot:
 
@@ -278,7 +276,7 @@ Setting up your TT-QuietBox 2 for more than one person? {ref}`Follow these steps
 
 Tenstorrent software downloads open-source AI model weights from [Hugging Face](https://huggingface.co), a free, open source community for collaborating on AI models and applications. A Hugging Face access token is the security key that allows model weights to be downloaded to your machine. Read more about how user access tokens work in the [Hugging Face documentation](https://huggingface.co/docs/hub/en/security-tokens#how-to-manage-user-access-tokens).
 
-For the most up-to-date list of models supported by TT-QuietBox 2, check the [Developer Hub](https://tenstorrent.com/developers).
+To see the models supported on your TT-QuietBox 2, run `tt model list` in a Terminal window.
 
 :::{note}
 For [Qwen3-32B](https://huggingface.co/Qwen/Qwen3-32B), the model weights come pre-downloaded onto your TT-QuietBox 2. However, you will still require an access token from Hugging Face to use the model.
@@ -305,7 +303,7 @@ tt serve Qwen3-32B --studio
 ```
 
 2. The first time you run it, `tt` fetches the latest TT-Studio release and TT-Studio asks you to accept its terms. Setup may take a few minutes.
-3. When the model is ready, `tt` prints the TT-Studio address. Open [http://localhost:3000](http://localhost:3000) in your web browser.
+3. When the model is ready, `tt` prints a **Web UI** address. Open it in your web browser to reach the [Models Deployed page](http://localhost:3000/models-deployed).
 4. On the **Models Deployed** page, click "Chat" or "API" to interact with the model in realtime.
 
 :::{note}
