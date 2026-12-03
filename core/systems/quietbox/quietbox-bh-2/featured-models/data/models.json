@@ -144,48 +144,6 @@
       }
     ]
   },
-  "gpt-oss-120b": {
-    "title": "gpt-oss-120b",
-    "vendor": "OpenAI",
-    "context": 131072,
-    "users": 32,
-    "sweep": "gpt-oss-120b-sweep.csv",
-    "accuracy": [
-      {
-        "name": "GPQA Diamond",
-        "about": "Graduate-level science questions",
-        "measured": 72.7,
-        "error": 3.2,
-        "items": "198 of 198",
-        "published": 80.81,
-        "published_label": "Published by OpenAI",
-        "source": "campaign",
-        "settings": "temperature 1.0, top_p 1.0, reasoning at the server default, 120,000-token reply budget, 8 requests in flight, one sample per item"
-      },
-      {
-        "name": "IFBench",
-        "about": "Following detailed instructions exactly, loose scoring",
-        "measured": 64.7,
-        "error": 2.8,
-        "items": "300 of 300",
-        "published": null,
-        "published_label": "Not published by OpenAI",
-        "source": "campaign",
-        "settings": "temperature 1.0, top_p 1.0, reasoning at the server default, 120,000-token reply budget, 8 requests in flight, one sample per item"
-      },
-      {
-        "name": "LiveCodeBench v6",
-        "about": "Programming problems run against their tests",
-        "measured": 77.7,
-        "error": 3.1,
-        "items": "175 of 175",
-        "published": null,
-        "published_label": "Not published by OpenAI",
-        "source": "campaign",
-        "settings": "temperature 1.0, top_p 1.0, reasoning at the server default, 120,000-token reply budget, 8 requests in flight, one sample per item"
-      }
-    ]
-  },
   "inkling-2-mini": {
     "title": "Inkling-2-Mini",
     "vendor": "Thinking Machines",
