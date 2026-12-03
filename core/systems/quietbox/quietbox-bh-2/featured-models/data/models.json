@@ -1,0 +1,189 @@
+{
+  "qwen3.8-27b": {
+    "title": "Qwen3.8-27B",
+    "vendor": "Qwen",
+    "context": 262144,
+    "users": 16,
+    "sweep": "qwen3.8-27b-sweep.csv",
+    "accuracy": [
+      {
+        "name": "AIME 2025",
+        "about": "Competition math, 30 problems",
+        "measured": 93.3,
+        "items": "28 of 30",
+        "published": 96.7,
+        "published_error": 3.3,
+        "published_label": "Reference",
+        "source": "card",
+        "published_term": "Reference"
+      },
+      {
+        "name": "GSM8K-100",
+        "about": "Grade-school math, 100 problems",
+        "measured": 97.0,
+        "items": "97 of 100",
+        "published": null,
+        "published_label": "Not published by Qwen",
+        "source": "card"
+      },
+      {
+        "name": "MMLU-100",
+        "about": "General knowledge, 100 questions",
+        "measured": 90.0,
+        "items": "90 of 100",
+        "published": null,
+        "published_label": "Not published by Qwen",
+        "source": "card"
+      },
+      {
+        "name": "Terminal-Bench agentic suite",
+        "about": "Agent tasks in a terminal, 10 tasks",
+        "measured": 100.0,
+        "items": "10 of 10",
+        "published": null,
+        "published_label": "Not published by Qwen",
+        "source": "card"
+      },
+      {
+        "name": "5-needle long-context recall",
+        "about": "Finding five facts in prompts from 1,800 to 260,636 tokens",
+        "measured": 100.0,
+        "items": "50 of 50",
+        "published": null,
+        "published_label": "Not published by Qwen",
+        "source": "card"
+      },
+      {
+        "name": "IFBench",
+        "about": "Following detailed instructions exactly, loose scoring",
+        "measured": 82.0,
+        "error": 2.2,
+        "items": "300 of 300",
+        "published": 79.5,
+        "published_label": "Published by Qwen",
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, reasoning effort xhigh, 140,000-token reply budget, 8 requests in flight, one sample per item"
+      },
+      {
+        "name": "LiveCodeBench v6",
+        "about": "Programming problems run against their tests",
+        "measured": 86.9,
+        "error": 2.6,
+        "items": "175 of 175",
+        "published": 90.3,
+        "published_label": "Published by Qwen",
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, reasoning effort xhigh, 140,000-token reply budget, 8 requests in flight, one sample per item"
+      }
+    ]
+  },
+  "gemma4-31b": {
+    "title": "Gemma 4 31B",
+    "vendor": "Google",
+    "context": 262144,
+    "users": 8,
+    "sweep": "gemma4-31b-sweep.csv",
+    "accuracy": [
+      {
+        "name": "AIME 2025",
+        "about": "Competition math, 30 problems",
+        "measured": 90.0,
+        "items": "27 of 30",
+        "published": 89.2,
+        "published_label": "Published by Google",
+        "source": "card",
+        "settings": "temperature 1.0, top_p 0.95, top_k 64, thinking on, 24,576-token reply budget"
+      },
+      {
+        "name": "GPQA Diamond",
+        "about": "Graduate-level science questions, 60-item subset",
+        "measured": 90.0,
+        "items": "54 of 60",
+        "published": 84.3,
+        "published_label": "Published by Google",
+        "source": "card",
+        "settings": "temperature 1.0, top_p 0.95, top_k 64, thinking on, 24,576-token reply budget"
+      },
+      {
+        "name": "GSM8K-100",
+        "about": "Grade-school math, 100 problems",
+        "measured": 98.0,
+        "items": "98 of 100",
+        "published": null,
+        "published_label": "Not published by Google",
+        "source": "card",
+        "settings": "temperature 0, thinking off"
+      },
+      {
+        "name": "MMLU-100",
+        "about": "General knowledge, 100 questions",
+        "measured": 88.0,
+        "items": "88 of 100",
+        "published": null,
+        "published_label": "Not published by Google",
+        "source": "card",
+        "settings": "temperature 0, thinking off"
+      },
+      {
+        "name": "4-needle long-context recall",
+        "about": "Finding four facts in prompts from 2,048 to 131,072 tokens",
+        "measured": 100.0,
+        "items": "24 of 24",
+        "published": null,
+        "published_label": "Not published by Google",
+        "source": "card"
+      },
+      {
+        "name": "Thinking with a JSON schema",
+        "about": "Strict schema output with thinking on, 8 concurrent requests",
+        "measured": 100.0,
+        "items": "8 of 8",
+        "published": null,
+        "published_label": "Not published by Google",
+        "source": "card"
+      }
+    ]
+  },
+  "inkling-2-mini": {
+    "title": "Inkling-2-Mini",
+    "vendor": "Thinking Machines",
+    "context": 1048576,
+    "users": 32,
+    "sweep": "inkling-2-mini-sweep.csv",
+    "accuracy": [
+      {
+        "name": "GPQA Diamond",
+        "about": "Graduate-level science questions",
+        "measured": 85.9,
+        "error": 2.5,
+        "items": "198 of 198",
+        "published": null,
+        "published_label": "Not published by Thinking Machines",
+        "source": "campaign",
+        "settings": "temperature 1.0, reasoning at the server default, 240,000-token reply budget, 8 requests in flight, one sample per item"
+      },
+      {
+        "name": "IFBench",
+        "about": "Following detailed instructions exactly, loose scoring",
+        "measured": 78.3,
+        "error": 2.4,
+        "items": "300 of 300",
+        "published": null,
+        "published_label": "Not published by Thinking Machines",
+        "source": "campaign",
+        "settings": "temperature 1.0, reasoning at the server default, 240,000-token reply budget, 8 requests in flight, one sample per item"
+      },
+      {
+        "name": "LiveCodeBench v6",
+        "about": "Programming problems run against their tests",
+        "measured": 81.1,
+        "error": 3.0,
+        "items": "175 of 175",
+        "published": null,
+        "published_label": "Not published by Thinking Machines",
+        "source": "campaign",
+        "settings": "temperature 1.0, reasoning at the server default, 240,000-token reply budget, 8 requests in flight, one sample per item"
+      }
+    ]
+  }
+}

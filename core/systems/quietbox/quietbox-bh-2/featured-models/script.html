@@ -1,0 +1,99 @@
+<script>
+(function () {
+  'use strict';
+
+  function setUp(card) {
+    var svg = card.querySelector('svg');
+    var xhair = svg && svg.querySelector('.tt-fm-xhair');
+    if (!svg || !xhair) return;
+
+    var names = (card.getAttribute('data-series') || '').split('|');
+    var hits = Array.prototype.slice.call(svg.querySelectorAll('.tt-fm-hit'));
+    var current = -1;
+
+    var tip = document.createElement('div');
+    tip.className = 'tt-fm-tip';
+    tip.setAttribute('aria-hidden', 'true');
+    card.appendChild(tip);
+
+    hits.forEach(function (hit) {
+      var title = hit.querySelector('title');
+      if (title) hit.removeChild(title);
+    });
+
+    function show(index) {
+      var hit = hits[index];
+      if (!hit) return;
+      current = index;
+
+      var x = parseFloat(hit.getAttribute('data-x'));
+      xhair.setAttribute('x1', x);
+      xhair.setAttribute('x2', x);
+      xhair.style.visibility = 'visible';
+
+      tip.textContent = '';
+      var heading = document.createElement('div');
+      heading.textContent = hit.getAttribute('data-label');
+      tip.appendChild(heading);
+      (hit.getAttribute('data-values') || '').split('|').forEach(function (value, slot) {
+        if (!value) return;
+        var row = document.createElement('div');
+        row.className = 'tt-fm-tip-row';
+        var key = document.createElement('i');
+        key.className = 'tt-fm-s' + (slot + 1);
+        var strong = document.createElement('b');
+        strong.textContent = value;
+        var name = document.createElement('span');
+        name.textContent = names[slot] || '';
+        row.appendChild(key);
+        row.appendChild(strong);
+        row.appendChild(name);
+        tip.appendChild(row);
+      });
+
+      var plot = svg.getBoundingClientRect();
+      var frame = card.getBoundingClientRect();
+      var px = plot.left - frame.left + x * (plot.width / svg.viewBox.baseVal.width);
+      
+      var left = px > frame.width / 2 ? px - 12 - tip.offsetWidth : px + 12;
+      tip.style.left = Math.max(4, left) + 'px';
+      tip.style.top = (plot.top - frame.top + 4) + 'px';
+      tip.style.visibility = 'visible';
+    }
+
+    function hide() {
+      current = -1;
+      xhair.style.visibility = 'hidden';
+      tip.style.visibility = 'hidden';
+    }
+
+    hits.forEach(function (hit, index) {
+      hit.addEventListener('pointerenter', function () { show(index); });
+    });
+    svg.addEventListener('pointerleave', hide);
+    svg.addEventListener('focus', function () { if (current < 0) show(0); });
+    svg.addEventListener('blur', hide);
+    svg.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight') {
+        show(Math.min(hits.length - 1, current + 1));
+        event.preventDefault();
+      } else if (event.key === 'ArrowLeft') {
+        show(Math.max(0, current - 1));
+        event.preventDefault();
+      } else if (event.key === 'Escape') {
+        hide();
+      }
+    });
+  }
+
+  function init() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tt-fm-chart'), setUp);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>

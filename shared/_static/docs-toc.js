@@ -23,18 +23,19 @@
     var ul = document.createElement('ul');
 
     headings.forEach(function (h) {
-      if (!h.id) {
-        h.id = h.textContent.trim()
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-')
-          .replace(/^-|-$/g, '');
-      }
+      var section = h.closest('section[id]');
+      var id = h.id || (section && section.id) || h.textContent.trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      if (!h.id && !section) h.id = id;
+      h.setAttribute('data-toc-id', id);
 
       var li = document.createElement('li');
       li.className = h.tagName === 'H3' ? 'toc-h3' : 'toc-h2';
 
       var a = document.createElement('a');
-      a.href = '#' + h.id;
+      a.href = '#' + id;
 
       /* Strip headerlink anchors (¶ / [] symbols) before reading text */
       var clone = h.cloneNode(true);
@@ -44,7 +45,7 @@
       a.addEventListener('click', function (e) {
         e.preventDefault();
         h.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.pushState(null, '', '#' + h.id);
+        history.pushState(null, '', '#' + id);
         setActive(a);
       });
 
@@ -77,7 +78,7 @@
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          var id = entry.target.id;
+          var id = entry.target.getAttribute('data-toc-id') || entry.target.id;
           links.forEach(function (a) {
             a.classList.toggle('active', a.getAttribute('href') === '#' + id);
           });
