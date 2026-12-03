@@ -183,6 +183,17 @@
         "published_label": "Not published by Thinking Machines",
         "source": "campaign",
         "settings": "temperature 1.0, reasoning at the server default, 240,000-token reply budget, 8 requests in flight, one sample per item"
+      },
+      {
+        "name": "LongBench v2",
+        "about": "Multiple-choice questions over long documents",
+        "measured": 64.4,
+        "error": 2.1,
+        "items": "503 of 503",
+        "published": 66.9,
+        "published_label": "Published by Thinking Machines",
+        "source": "campaign",
+        "settings": "temperature 1.0, reasoning at the server default, 32,768-token reply budget, 8 requests in flight, one sample per item"
       }
     ]
   }

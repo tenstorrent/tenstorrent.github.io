@@ -243,8 +243,6 @@ The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token cont
 :file: featured-models/inkling-2-mini/accuracy.html
 ```
 
-Thinking Machines publishes none of these three benchmarks for this model. It lists other tests instead, such as LongBench v2 (66.9%), GraphWalks BFS 256K (69.7%) and MRCR v2 (46.4%), which we did not run.
-
 (inkling-2-mini-speed)=
 ### Speed
 
@@ -267,7 +265,7 @@ How fast a model feels depends on how much you give it to read and how many peop
 ### How we measured
 
 - **System.** One TT-QuietBox 2 running `raahemnabeel/inkling-2-mini` (vLLM 0.26 with the Tenstorrent plugin and DSpark speculative decoding), started with `tt serve` on the `p300x2` profile: 32 users, 1,048,576 tokens of context. Firmware 19.15.0.0, all four chips at 1,350 MHz.
-- **Accuracy.** One run per benchmark through the server's chat endpoint: GPQA Diamond (198 questions) with the simple-evals prompt, IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, and LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests. One sample per item, seeded per item.
+- **Accuracy.** One run per benchmark through the server's chat endpoint: GPQA Diamond (198 questions) with the simple-evals prompt, IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests, and LongBench v2 (503 multiple-choice questions) with its zero-shot template, where prompts longer than 3.2 million characters were truncated to fit. One sample per item, seeded per item.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 1,048,320 tokens for one user and 131,072 tokens for eight. Random tokens are a hard case for a speculative decoder, so decode speed on natural text can differ.
 - **What the columns mean.** The same definitions as for Qwen3.8-27B above.
 
