@@ -299,24 +299,6 @@ def accuracy_fragment(m):
     return "\n".join(out) + "\n"
 
 
-def minimax_fragments(m):
-    tiles = [
-        tile("Time per clip", f"{m['median_s']:.1f} s", f"median wall time of {len(m['runs']) - 1} seeded runs"),
-        tile("Clip length", f"{m['clip_s']:.1f} s", f"{m['frames']} frames at {m['fps']} fps, {m['resolution']}, stereo audio"),
-        tile("Warm-up clip", f"{m['warm_up_s']:.1f} s", "first request after the server reported ready"),
-    ]
-    stats = '<div class="tt-fm-stats">' + "".join(tiles) + "</div>\n"
-    body = "".join(
-        f"<tr><td>{esc(r['run'])}</td><td>{r['seed']}</td><td>{r['wall_s']:.1f}</td></tr>" for r in m["runs"]
-    )
-    runs = (
-        '<div class="tt-fm-scroll"><table class="tt-fm-results tt-fm-runs"><thead><tr>'
-        '<th scope="col">Run</th><th scope="col">Seed</th><th scope="col">Wall time (s)</th></tr></thead>'
-        f"<tbody>{body}</tbody></table></div>\n"
-    )
-    return stats, runs
-
-
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -326,16 +308,11 @@ def main():
     models = json.loads((DATA / "models.json").read_text(encoding="utf-8"))
     for slug, m in models.items():
         out = ROOT / slug
-        if "sweep" in m:
-            rows = read_sweep(m["sweep"])
-            write(out / "stats.html", stats_fragment(m, rows))
-            write(out / "accuracy.html", accuracy_fragment(m))
-            write(out / "speed.html", speed_fragment(rows))
-            write(out / "results.html", results_fragment(rows))
-        else:
-            stats, runs = minimax_fragments(m)
-            write(out / "stats.html", stats)
-            write(out / "runs.html", runs)
+        rows = read_sweep(m["sweep"])
+        write(out / "stats.html", stats_fragment(m, rows))
+        write(out / "accuracy.html", accuracy_fragment(m))
+        write(out / "speed.html", speed_fragment(rows))
+        write(out / "results.html", results_fragment(rows))
         print(slug)
 
 

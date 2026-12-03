@@ -2,7 +2,7 @@
 myst:
   html_meta:
     product-name: TT-QuietBox Blackhole®, Blackhole® AI Processor
-    technology-concepts: featured models, LLM inference, tt serve, benchmarks, quantization, video generation
+    technology-concepts: featured models, LLM inference, tt serve, benchmarks, quantization
     document-type: Reference
 ---
 
@@ -351,63 +351,6 @@ How fast a model feels depends on how much you give it to read and how many peop
 - **Conversation cache.** The key-value cache is stored at 16-bit.
 
 Sources: the Apache 2.0 license, acceptable-use policy and published benchmarks come from [Thinking Machines' model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Image support, the user limit and the quantization figures come from [raahemnabeel/inkling-2-mini](https://huggingface.co/raahemnabeel/inkling-2-mini). The start time, speed sweep and accuracy rows come from our own run.
-
-## MiniMax H3
-
-```{raw} html
-<div class="tt-fm-chips"><span>MiniMax H3 Community License</span><span>Text to video with audio</span></div>
-```
-
-[MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) is MiniMax's video generator. It turns a text prompt, with an optional first or last frame, into a short clip with synchronized stereo audio. This build serves it on all four Blackhole chips with the lightx2v Turbo adapter at 4 denoising steps, and produces 1344 x 768 clips of 124 frames, 5.2 seconds at 24 frames per second. The weights are under the MiniMax H3 Community License, which requires an application for use in the USA, EU, UK and South Korea; the serving code is Apache 2.0.
-
-**Recommended for:** short video clips with sound from a text prompt, one request at a time.
-
-(minimax-h3-quickstart)=
-### Quickstart
-
-```bash
-tt serve jashansinghTT/minimax-h3-blackhole --profile p300x2
-```
-
-Then generate a clip:
-
-```bash
-curl -s localhost:20000/v1/health
-ID=$(curl -s localhost:20000/v1/videos/generations -H 'Content-Type: application/json' \
-  -d '{"prompt":"a red fox trotting through fresh snow at dawn, crisp footsteps crunching","seed":7}' \
-  | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
-until [ "$(curl -s localhost:20000/v1/videos/generations/$ID | python3 -c 'import json,sys; print(json.load(sys.stdin)["status"])')" = completed ]; do sleep 5; done
-curl -s localhost:20000/v1/videos/generations/$ID/download -o fox.mp4
-```
-
-The `p300x2` profile uses all four chips and produces 124-frame clips; the numbers on this page were measured with it. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The weights are large, about 500 GB, and the first start downloads them before it builds kernels, so allow significant time for the download. On a data center connection the first clip arrived about 36 minutes after the command, download included. At 1 Gbit/s the download alone takes more than an hour, and at 100 Mbit/s about 11 hours. Later starts reuse the cache.
-
-(minimax-h3-key-numbers)=
-### Key numbers
-
-```{raw} html
-:file: featured-models/minimax-h3/stats.html
-```
-
-(minimax-h3-generation-time)=
-### Generation time
-
-One unrecorded warm-up, then 3 measured runs with seeds 1 to 3 at the package defaults. Wall time is the client round trip from request to the finished file. For seed 1 the server-side split was 42.1 s denoising, 11.2 s video decoding, 0.6 s audio and 1.5 s muxing, 76.2 s in total against 79.1 s wall time.
-
-```{raw} html
-:file: featured-models/minimax-h3/runs.html
-```
-
-(minimax-h3-how-we-measured)=
-### How we measured
-
-- **System.** One TT-QuietBox 2 running `jashansinghTT/minimax-h3-blackhole` (tt-dit-server), started with `tt serve` on the `p300x2` profile, which uses all four chips. Firmware 19.15.0.0.
-- **Request.** `POST /v1/videos/generations` in `t2va` mode with a prompt and a seed. The job is polled at `/v1/videos/generations/{id}` and the mp4 with its audio track fetched from `/download`.
-- **Warm-up.** The warm-up clip came back 112.0 s after the server reported ready.
-- **One request at a time.** Requests queue in the server.
-- **Quality.** Not scored on this page.
-
-Sources: the license terms come from [MiniMax's model card](https://huggingface.co/MiniMaxAI/MiniMax-H3). The adapter, step count, resolution and frame count come from [jashansinghTT/minimax-h3-blackhole](https://huggingface.co/jashansinghTT/minimax-h3-blackhole). The timings come from our own run.
 
 ## More models
 

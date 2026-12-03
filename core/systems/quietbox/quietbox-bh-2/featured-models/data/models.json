@@ -227,40 +227,5 @@
         "settings": "temperature 1.0, reasoning at the server default, 240,000-token reply budget, 8 requests in flight, one sample per item"
       }
     ]
-  },
-  "minimax-h3": {
-    "title": "MiniMax H3",
-    "vendor": "MiniMax",
-    "median_s": 78.3,
-    "clip_s": 5.2,
-    "frames": 124,
-    "fps": 24,
-    "resolution": "1344 x 768",
-    "steps": 4,
-    "first_clip_s": 2144,
-    "ready_s": 2031,
-    "warm_up_s": 112.0,
-    "runs": [
-      {
-        "run": "Warm-up",
-        "seed": 0,
-        "wall_s": 112.0
-      },
-      {
-        "run": "1",
-        "seed": 1,
-        "wall_s": 79.1
-      },
-      {
-        "run": "2",
-        "seed": 2,
-        "wall_s": 78.3
-      },
-      {
-        "run": "3",
-        "seed": 3,
-        "wall_s": 78.1
-      }
-    ]
   }
 }
