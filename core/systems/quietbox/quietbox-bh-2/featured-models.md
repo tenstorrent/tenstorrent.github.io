@@ -157,7 +157,7 @@ The first command starts the model as an OpenAI-compatible server at http://127.
 :file: featured-models/gemma4-31b/accuracy.html
 ```
 
-Google lists its 89.2% math score under the label AIME 2026 (no tools). Google publishes MMLU Pro (85.2%), a different test from MMLU-100. This build also passes 20 of 20 tool-choice modes and 60 of 61 Exacto compliance checks, and scores a vision-tower PCC (Pearson correlation coefficient) of 0.998277 against the 32-bit reference.
+This build also passes 20 of 20 tool-choice modes and 60 of 61 Exacto compliance checks, and scores a vision-tower PCC (Pearson correlation coefficient) of 0.998277 against the 32-bit reference.
 
 (gemma-4-31b-speed)=
 ### Speed
