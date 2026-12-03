@@ -380,7 +380,7 @@ until [ "$(curl -s localhost:20000/v1/videos/generations/$ID | python3 -c 'impor
 curl -s localhost:20000/v1/videos/generations/$ID/download -o fox.mp4
 ```
 
-The `p300x2` profile uses all four chips and produces 124-frame clips; the numbers on this page were measured with it. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The weights are large, about 180 GB, and the first start downloads them before it builds kernels, so allow significant time for the download. On a fast connection the first clip arrives about 36 minutes after the command, download included; a slower connection adds to that. Later starts reuse the cache.
+The `p300x2` profile uses all four chips and produces 124-frame clips; the numbers on this page were measured with it. The server is the model's own HTTP API on port 20000, not an OpenAI-compatible chat endpoint. The weights are large, about 500 GB, and the first start downloads them before it builds kernels, so allow significant time for the download. On a data center connection the first clip arrived about 36 minutes after the command, download included. At 1 Gbit/s the download alone takes more than an hour, and at 100 Mbit/s about 11 hours. Later starts reuse the cache.
 
 (minimax-h3-key-numbers)=
 ### Key numbers
