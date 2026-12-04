@@ -119,6 +119,10 @@ Quantization stores a model's weights with fewer bits, so the model takes less m
 
 Sources: the published scores and Apache 2.0 license come from [Qwen's model card](https://huggingface.co/Qwen/Qwen3.8-27B). Image support, the quantization figures and the first five accuracy rows come from [moconnor/qwen3.8-27b-qb2-regen](https://huggingface.co/moconnor/qwen3.8-27b-qb2-regen). GGUF reference values come from the [llama.cpp quantization guide](https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md). The user limit, context per user, start time, speed sweep and the last two accuracy rows come from our own run.
 
+:::{note}
+Before you switch to a different model, stop this one with `tt model stop moconnor/qwen3.8-27b-qb2-regen`, then run `tt device reset` to prepare the system for the next model. The reset takes about a minute and does not restart the system.
+:::
+
 ## Gemma 4 31B
 
 ```{raw} html
@@ -202,6 +206,10 @@ How fast a model feels depends on how much you give it to read and how many peop
 
 Sources: the published scores and Apache 2.0 license come from [Google's model card](https://huggingface.co/google/gemma-4-31B-it). Image support, the quantization figures and the accuracy rows come from [moconnor/gemma4-31b-qb2-regen](https://huggingface.co/moconnor/gemma4-31b-qb2-regen). The user limit, context per user and speed sweep come from our own run.
 
+:::{note}
+Before you switch to a different model, stop this one with `tt model stop moconnor/gemma4-31b-qb2-regen`, then run `tt device reset` to prepare the system for the next model. The reset takes about a minute and does not restart the system.
+:::
+
 ## Inkling-2-Mini
 
 ```{raw} html
@@ -274,6 +282,10 @@ How fast a model feels depends on how much you give it to read and how many peop
 - **Conversation cache.** The key-value cache is stored at 16-bit.
 
 Sources: the Apache 2.0 license, acceptable-use policy and published benchmarks come from [Thinking Machines' model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini). Image support, the user limit and the quantization figures come from [raahemnabeel/inkling-2-mini](https://huggingface.co/raahemnabeel/inkling-2-mini). The start time, speed sweep and accuracy rows come from our own run.
+
+:::{note}
+Before you switch to a different model, stop this one with `tt model stop raahemnabeel/inkling-2-mini`, then run `tt device reset` to prepare the system for the next model. The reset takes about a minute and does not restart the system.
+:::
 
 ## More models
 
