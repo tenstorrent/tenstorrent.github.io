@@ -68,6 +68,8 @@ A token is the unit of text a model reads and writes, usually a short word or pa
 (qwen3-8-27b-accuracy)=
 ### Accuracy
 
+The following are some common evals that we run on Tenstorrent model implementations, compared to the results that the model lab published.
+
 ```{raw} html
 :file: featured-models/qwen3.8-27b/accuracy.html
 ```
@@ -160,6 +162,8 @@ The first command starts the model as an OpenAI-compatible server at http://127.
 (gemma-4-31b-accuracy)=
 ### Accuracy
 
+The following are some common evals that we run on Tenstorrent model implementations, compared to the results that the model lab published.
+
 ```{raw} html
 :file: featured-models/gemma4-31b/accuracy.html
 ```
@@ -245,6 +249,8 @@ The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token cont
 
 (inkling-2-mini-accuracy)=
 ### Accuracy
+
+The following are some common evals that we run on Tenstorrent model implementations, compared to the results that the model lab published.
 
 ```{raw} html
 :file: featured-models/inkling-2-mini/accuracy.html
