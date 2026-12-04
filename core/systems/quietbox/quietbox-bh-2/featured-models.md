@@ -16,18 +16,22 @@ myst:
 
 # TT-QuietBox 2 Featured Models
 
-These are the models we would run first on a new TT-QuietBox<sup>®</sup> 2 (Blackhole<sup>®</sup>). Each one is set up for the system and starts with a single command, so you can pick one and put it to work on your own projects.
+Model support for the TT-QuietBox<sup>®</sup> 2 is being updated daily. These are a few models we'd recommend trying out.
 
 ## Get started
 
-Every model here runs through the Tenstorrent CLI, `tt`. Install it, then bring your system software up to date. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line.
+These models run through the Tenstorrent CLI. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line.
 
 ```bash
 uv tool install tenstorrent
 tt update
 ```
 
-From there, `tt serve <model>` or `tt model serve <model>` downloads the model and serves it on your machine on port 20000. If a download asks you to sign in to Hugging Face, where the model files are hosted, run `tt model login`. The [install guide](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md) cover both steps in detail.
+Run `tt model serve <model>` to download the model and serve it on your machine on port 20000.
+
+:::{note}
+If a download asks you to sign in to Hugging Face, run `tt model login`. The [install guide](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md) cover both steps in detail.
+:::
 
 ## Qwen3.8-27B
 
@@ -47,7 +51,10 @@ tt model serve moconnor/qwen3.8-27b-qb2-regen
 tt launch qwencode
 ```
 
-The first command starts the model as an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 16 users and a 262,144-token context and reply, and fetches the weights on the first run. The second opens [Qwen Code](https://github.com/QwenLM/qwen-code), a coding agent that runs in your terminal, already connected to it. Qwen Code is a separate install: with Node.js 22 or newer, run `npm install -g @qwen-code/qwen-code` once. `tt model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. After the weights are downloaded, expect around 90 seconds for the model to be ready.
+- **`tt model serve`** starts the model as an OpenAI-compatible server at http://127.0.0.1:20000, with its defaults of 16 users and a 262,144-token context and reply. The first run fetches the weights.
+- **`tt launch qwencode`** opens [Qwen Code](https://github.com/QwenLM/qwen-code), a coding agent that runs in your terminal, already connected to the server. Qwen Code is a separate install: with Node.js 22 or newer, run `npm install -g @qwen-code/qwen-code` once.
+- **Ready time.** After the weights are downloaded, expect around 90 seconds for the model to be ready.
+- **Stop.** `tt model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. Then run `tt device reset` before you serve another model.
 
 (qwen3-8-27b-key-numbers)=
 ### Key numbers
