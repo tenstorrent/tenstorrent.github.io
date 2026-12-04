@@ -79,7 +79,7 @@ This build also scores a vision-overlay PCC (Pearson correlation coefficient) of
 (qwen3-8-27b-speed)=
 ### Speed
 
-How fast a model feels depends on how much you give it to read and how many people are using it. We measured both: prompts from 128 tokens up to the context limit, for one user and for eight users or subagents sending requests at the same moment.
+How fast a model feels depends on how much you give it to read (the size of the prompt) and how many people are using it (number of users). We measured both by plotting time to first token, time for a full reply, prompt reading speed and output speed across prompts from 128 tokens up to the context limit, for one and eight users or subagents sending requests at the same moment.
 
 ```{raw} html
 :file: featured-models/qwen3.8-27b/speed.html
@@ -173,7 +173,7 @@ This build also passes 20 of 20 tool-choice modes and 60 of 61 Exacto compliance
 (gemma-4-31b-speed)=
 ### Speed
 
-How fast a model feels depends on how much you give it to read and how many people are using it. We measured both: prompts from 128 tokens up to the context limit, for one user and for eight users or subagents sending requests at the same moment.
+How fast a model feels depends on how much you give it to read (the size of the prompt) and how many people are using it (number of users). We measured both by plotting time to first token, time for a full reply, prompt reading speed and output speed across prompts from 128 tokens up to the context limit, for one and eight users or subagents sending requests at the same moment.
 
 ```{raw} html
 :file: featured-models/gemma4-31b/speed.html
@@ -259,7 +259,7 @@ The following are some common evals that we run on Tenstorrent model implementat
 (inkling-2-mini-speed)=
 ### Speed
 
-How fast a model feels depends on how much you give it to read and how many people are using it. We measured both: prompts from 128 tokens up to the context limit, for one user and for eight users or subagents sending requests at the same moment. The 8-user series stops at 131,072 tokens; the 1,048,320-token prompt was measured for one user only.
+How fast a model feels depends on how much you give it to read (the size of the prompt) and how many people are using it (number of users). We measured both by plotting time to first token, time for a full reply, prompt reading speed and output speed across prompts from 128 tokens up to the context limit, for one and eight users or subagents sending requests at the same moment. The 8-user series stops at 131,072 tokens; the 1,048,320-token prompt was measured for one user only.
 
 ```{raw} html
 :file: featured-models/inkling-2-mini/speed.html
