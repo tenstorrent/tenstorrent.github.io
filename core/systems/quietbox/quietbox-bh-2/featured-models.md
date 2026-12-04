@@ -16,21 +16,21 @@ myst:
 
 # TT-QuietBox 2 Featured Models
 
-Model support for the TT-QuietBox<sup>®</sup> 2 is being updated daily. These are a few models we'd recommend trying out.
+Model support for the TT-QuietBox<sup>®</sup> 2 (Blackhole<sup>®</sup>) is being updated daily. These are a few models we'd recommend trying out.
 
 ## Get started
 
-These models run through the Tenstorrent CLI. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line.
+These models run through the Tenstorrent CLI. The [install guide](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md) cover the steps in detail. For convenience, what you need is in this guide. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line in this step.
 
 ```bash
 uv tool install tenstorrent
 tt update
 ```
 
-Run `tt model serve <model>` to download the model and serve it on your machine on port 20000.
+In general, run `tt model serve <model>` to download a model and serve it on your machine on port 20000.
 
 :::{note}
-If a download asks you to sign in to Hugging Face, run `tt model login`. The [install guide](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md) cover both steps in detail.
+If a download asks you to sign in to Hugging Face, run `tt model login`.
 :::
 
 ## Qwen3.8-27B
@@ -46,6 +46,8 @@ If a download asks you to sign in to Hugging Face, run `tt model login`. The [in
 (qwen3-8-27b-quickstart)=
 ### Quickstart
 
+Run the following commands. After the weights are downloaded, expect around 90 seconds for the model to be ready.
+
 ```bash
 tt model serve moconnor/qwen3.8-27b-qb2-regen
 tt launch qwencode
@@ -53,8 +55,7 @@ tt launch qwencode
 
 - **`tt model serve`** starts the model as an OpenAI-compatible server at http://127.0.0.1:20000, with its defaults of 16 users and a 262,144-token context and reply. The first run fetches the weights.
 - **`tt launch qwencode`** opens [Qwen Code](https://github.com/QwenLM/qwen-code), a coding agent that runs in your terminal, already connected to the server. Qwen Code is a separate install: with Node.js 22 or newer, run `npm install -g @qwen-code/qwen-code` once.
-- **Ready time.** After the weights are downloaded, expect around 90 seconds for the model to be ready.
-- **Stop.** `tt model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. Then run `tt device reset` before you serve another model.
+- Run `tt model stop moconnor/qwen3.8-27b-qb2-regen` to release all four chips. Then run `tt device reset` before you serve another model.
 
 (qwen3-8-27b-key-numbers)=
 ### Key numbers
@@ -101,7 +102,10 @@ How fast a model feels depends on how much you give it to read (the size of the 
 (qwen3-8-27b-how-we-measured)=
 ### How we measured
 
-- **System.** One TT-QuietBox 2 running `moconnor/qwen3.8-27b-qb2-regen`, a self-contained bare-metal bundle (qwen-tt engine), on its default profile: 16 users, 262,144 tokens of context and reply. Firmware 19.15.0.0, all four chips at 1,350 MHz.
+- **System.** One TT-QuietBox 2 running:
+  -  `moconnor/qwen3.8-27b-qb2-regen`, a self-contained bare-metal bundle (qwen-tt engine)
+  -  on its default profile: 16 users, 262,144 tokens of context and reply.
+  -  Firmware 19.15.0.0, all four chips at 1,350 MHz.
 - **Accuracy.** One run per benchmark through the server's chat endpoint: IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, and LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests. One sample per item, seeded per item.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique, so nothing is reused from an earlier request. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 261,888 tokens, so that prompt plus reply fits in the context. Random tokens are a hard case for a speculative decoder, so decode speed on natural text can differ.
 - **What the columns mean.** Time to first token runs from sending a request to the first piece of the reply, averaged over requests. Prompt reading speed is the prompt tokens from all users, divided by the time the system spent reading prompts. Output speed per user is the reply tokens after the first, divided by the time between the first and last token, averaged over requests. Output speed, all users is the reply tokens from all users, divided by the time during which any reply was being written. Time spent reading prompts is not counted. Time for a full reply runs from sending a request to its last token, averaged over requests.
@@ -145,12 +149,19 @@ Before you switch to a different model, stop this one with `tt model stop moconn
 (gemma-4-31b-quickstart)=
 ### Quickstart
 
+Run the following commands.  
+
 ```bash
 tt model serve moconnor/gemma4-31b-qb2-regen
 tt launch hermes
 ```
 
-The first command starts the model as an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 8 users and a 262,144-token context and reply, and fetches the weights on the first run. The second opens Hermes Agent, a coding agent that runs in your terminal, already connected to it. Hermes Agent is a separate install; `tt launch list` shows whether it is available on your machine. `tt model stop moconnor/gemma4-31b-qb2-regen` releases all four chips.
+- The first command starts the model as an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 8 users and a 262,144-token context and reply, and fetches the weights on the first run.
+- The second opens Hermes Agent, a coding agent that runs in your terminal, already connected to it.
+- - Note: Hermes Agent is a separate install; `tt launch list` shows whether it is available on your machine.
+
+Run `tt model stop moconnor/gemma4-31b-qb2-regen` to release all four chips.
+
 
 (gemma-4-31b-key-numbers)=
 ### Key numbers
@@ -195,7 +206,10 @@ How fast a model feels depends on how much you give it to read (the size of the 
 (gemma-4-31b-how-we-measured)=
 ### How we measured
 
-- **System.** One TT-QuietBox 2 running `moconnor/gemma4-31b-qb2-regen`, a self-contained bare-metal bundle (gemma4-tt engine), on its default profile: 8 users, 262,144 tokens of context and reply. Firmware 19.15.0.0, all four chips at 1,350 MHz.
+- **System.** One TT-QuietBox 2 running:
+  -  `moconnor/gemma4-31b-qb2-regen`, a self-contained bare-metal bundle (gemma4-tt engine)
+  -  on its default profile: 8 users, 262,144 tokens of context and reply.
+  -  Firmware 19.15.0.0, all four chips at 1,350 MHz.
 - **Accuracy.** Each test ran through a live `serve` on a TT-QuietBox 2 with 8 users and a 163,840-token context, on the same 4-bit and 8-bit build measured here.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 261,888 tokens, so that prompt plus reply fits in the context. Random tokens are a hard case for a speculative decoder, so decode speed on natural text can differ.
 - **What the columns mean.** The same definitions as for Qwen3.8-27B above.
@@ -234,11 +248,13 @@ Before you switch to a different model, stop this one with `tt model stop moconn
 (inkling-2-mini-quickstart)=
 ### Quickstart
 
+Run the following commands. Expect about 18 minutes before the model is ready.
+
 ```bash
 tt serve raahemnabeel/inkling-2-mini --profile p300x2
 ```
 
-The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token context; the numbers on this page were measured with it. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `thinkingmachines/Inkling-2-Mini` as the model name in requests. The first start compiles kernels; expect about 18 minutes before the model is ready.
+The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token context; the numbers on this page were measured with it. The server listens at http://127.0.0.1:20000/v1, or the next free port, and takes `thinkingmachines/Inkling-2-Mini` as the model name in requests. The first start compiles kernels.
 
 (inkling-2-mini-key-numbers)=
 ### Key numbers
@@ -277,7 +293,10 @@ How fast a model feels depends on how much you give it to read (the size of the 
 (inkling-2-mini-how-we-measured)=
 ### How we measured
 
-- **System.** One TT-QuietBox 2 running `raahemnabeel/inkling-2-mini` (vLLM 0.26 with the Tenstorrent plugin and DSpark speculative decoding), started with `tt serve` on the `p300x2` profile: 32 users, 1,048,576 tokens of context. Firmware 19.15.0.0, all four chips at 1,350 MHz.
+- **System.** One TT-QuietBox 2 running:
+  - `raahemnabeel/inkling-2-mini` (vLLM 0.26 with the Tenstorrent plugin and DSpark speculative decoding)
+  - started with `tt serve` on the `p300x2` profile: 32 users, 1,048,576 tokens of context.
+  - Firmware 19.15.0.0, all four chips at 1,350 MHz.
 - **Accuracy.** One run per benchmark through the server's chat endpoint: GPQA Diamond (198 questions) with the simple-evals prompt, IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests, and LongBench v2 (503 multiple-choice questions) with its zero-shot template, where prompts longer than 3.2 million characters were truncated to fit. One sample per item, seeded per item.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 1,048,320 tokens for one user and 131,072 tokens for eight. Random tokens are a hard case for a speculative decoder, so decode speed on natural text can differ.
 - **What the columns mean.** The same definitions as for Qwen3.8-27B above.
