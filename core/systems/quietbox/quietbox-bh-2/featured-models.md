@@ -16,18 +16,22 @@ myst:
 
 # TT-QuietBox 2 Featured Models
 
-These are the models we would run first on a new TT-QuietBox<sup>®</sup> 2 (Blackhole<sup>®</sup>). Each one is set up for the system and starts with a single command, so you can pick one and put it to work on your own projects.
+Model support for the TT-QuietBox<sup>®</sup> 2 is being updated daily. These are a few models we'd recommend trying out.
 
 ## Get started
 
-Every model here runs through the Tenstorrent CLI, `tt`. Install it, then bring your system software up to date. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line.
+These models run through the Tenstorrent CLI. A new TT-QuietBox 2 ships with `tt` already installed, so you can skip the first line.
 
 ```bash
 uv tool install tenstorrent
 tt update
 ```
 
-From there, `tt serve <model>` or `tt model serve <model>` downloads the model and serves it on your machine on port 20000. If a download asks you to sign in to Hugging Face, where the model files are hosted, run `tt model login`. The [install guide](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md) cover both steps in detail.
+Run `tt model serve <model>` to download the model and serve it on your machine on port 20000.
+
+:::{note}
+If a download asks you to sign in to Hugging Face, run `tt model login`. The [install guide](../../../getting-started/README.md) and [Serve Models](../../../getting-started/serve-models.md) cover both steps in detail.
+:::
 
 ## Qwen3.8-27B
 
@@ -47,7 +51,10 @@ tt model serve moconnor/qwen3.8-27b-qb2-regen
 tt launch qwencode
 ```
 
-The first command starts the model as an OpenAI-compatible server at http://127.0.0.1:20000 with its defaults of 16 users and a 262,144-token context and reply, and fetches the weights on the first run. The second opens [Qwen Code](https://github.com/QwenLM/qwen-code), a coding agent that runs in your terminal, already connected to it. Qwen Code is a separate install: with Node.js 22 or newer, run `npm install -g @qwen-code/qwen-code` once. `tt model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. After the weights are downloaded, expect around 90 seconds for the model to be ready.
+- **`tt model serve`** starts the model as an OpenAI-compatible server at http://127.0.0.1:20000, with its defaults of 16 users and a 262,144-token context and reply. The first run fetches the weights.
+- **`tt launch qwencode`** opens [Qwen Code](https://github.com/QwenLM/qwen-code), a coding agent that runs in your terminal, already connected to the server. Qwen Code is a separate install: with Node.js 22 or newer, run `npm install -g @qwen-code/qwen-code` once.
+- **Ready time.** After the weights are downloaded, expect around 90 seconds for the model to be ready.
+- **Stop.** `tt model stop moconnor/qwen3.8-27b-qb2-regen` releases all four chips. Then run `tt device reset` before you serve another model.
 
 (qwen3-8-27b-key-numbers)=
 ### Key numbers
@@ -61,6 +68,8 @@ A token is the unit of text a model reads and writes, usually a short word or pa
 (qwen3-8-27b-accuracy)=
 ### Accuracy
 
+The following are some common evals that we run on Tenstorrent model implementations, compared to the results that the model lab published.
+
 ```{raw} html
 :file: featured-models/qwen3.8-27b/accuracy.html
 ```
@@ -70,7 +79,7 @@ This build also scores a vision-overlay PCC (Pearson correlation coefficient) of
 (qwen3-8-27b-speed)=
 ### Speed
 
-How fast a model feels depends on how much you give it to read and how many people are using it. We measured both: prompts from 128 tokens up to the context limit, for one user and for eight users or subagents sending requests at the same moment.
+How fast a model feels depends on how much you give it to read (the size of the prompt) and how many people are using it (number of users). We measured both by plotting time to first token, time for a full reply, prompt reading speed and output speed across prompts from 128 tokens up to the context limit, for one and eight users or subagents sending requests at the same moment.
 
 ```{raw} html
 :file: featured-models/qwen3.8-27b/speed.html
@@ -153,16 +162,18 @@ The first command starts the model as an OpenAI-compatible server at http://127.
 (gemma-4-31b-accuracy)=
 ### Accuracy
 
+The following are some common evals that we run on Tenstorrent model implementations, compared to the results that the model lab published.
+
 ```{raw} html
 :file: featured-models/gemma4-31b/accuracy.html
 ```
 
-Google lists its 89.2% math score under the label AIME 2026 (no tools). Google publishes MMLU Pro (85.2%), a different test from MMLU-100. This build also passes 20 of 20 tool-choice modes and 60 of 61 Exacto compliance checks, and scores a vision-tower PCC (Pearson correlation coefficient) of 0.998277 against the 32-bit reference.
+This build also passes 20 of 20 tool-choice modes and 60 of 61 Exacto compliance checks, and scores a vision-tower PCC (Pearson correlation coefficient) of 0.998277 against the 32-bit reference.
 
 (gemma-4-31b-speed)=
 ### Speed
 
-How fast a model feels depends on how much you give it to read and how many people are using it. We measured both: prompts from 128 tokens up to the context limit, for one user and for eight users or subagents sending requests at the same moment.
+How fast a model feels depends on how much you give it to read (the size of the prompt) and how many people are using it (number of users). We measured both by plotting time to first token, time for a full reply, prompt reading speed and output speed across prompts from 128 tokens up to the context limit, for one and eight users or subagents sending requests at the same moment.
 
 ```{raw} html
 :file: featured-models/gemma4-31b/speed.html
@@ -239,16 +250,16 @@ The `p300x2` profile uses all four chips for 32 users and a 1,048,576-token cont
 (inkling-2-mini-accuracy)=
 ### Accuracy
 
+The following are some common evals that we run on Tenstorrent model implementations, compared to the results that the model lab published.
+
 ```{raw} html
 :file: featured-models/inkling-2-mini/accuracy.html
 ```
 
-Thinking Machines publishes none of these three benchmarks for this model. It lists other tests instead, such as LongBench v2 (66.9%), GraphWalks BFS 256K (69.7%) and MRCR v2 (46.4%), which we did not run.
-
 (inkling-2-mini-speed)=
 ### Speed
 
-How fast a model feels depends on how much you give it to read and how many people are using it. We measured both: prompts from 128 tokens up to the context limit, for one user and for eight users or subagents sending requests at the same moment. The 8-user series stops at 131,072 tokens; the 1,048,320-token prompt was measured for one user only.
+How fast a model feels depends on how much you give it to read (the size of the prompt) and how many people are using it (number of users). We measured both by plotting time to first token, time for a full reply, prompt reading speed and output speed across prompts from 128 tokens up to the context limit, for one and eight users or subagents sending requests at the same moment. The 8-user series stops at 131,072 tokens; the 1,048,320-token prompt was measured for one user only.
 
 ```{raw} html
 :file: featured-models/inkling-2-mini/speed.html
@@ -267,7 +278,7 @@ How fast a model feels depends on how much you give it to read and how many peop
 ### How we measured
 
 - **System.** One TT-QuietBox 2 running `raahemnabeel/inkling-2-mini` (vLLM 0.26 with the Tenstorrent plugin and DSpark speculative decoding), started with `tt serve` on the `p300x2` profile: 32 users, 1,048,576 tokens of context. Firmware 19.15.0.0, all four chips at 1,350 MHz.
-- **Accuracy.** One run per benchmark through the server's chat endpoint: GPQA Diamond (198 questions) with the simple-evals prompt, IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, and LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests. One sample per item, seeded per item.
+- **Accuracy.** One run per benchmark through the server's chat endpoint: GPQA Diamond (198 questions) with the simple-evals prompt, IFBench (300 prompts) scored by the AllenAI verifier with loose scoring, LiveCodeBench v6 (175 problems dated 2025 Jan to Apr) with each solution run against the benchmark's tests, and LongBench v2 (503 multiple-choice questions) with its zero-shot template, where prompts longer than 3.2 million characters were truncated to fit. One sample per item, seeded per item.
 - **Speed.** A client that sends the same requests as `vllm bench serve`, against the same server. Prompts are random tokens, every reply is exactly 128 tokens, and the model always picks its most likely next token. Every prompt is unique. One user: 3 requests after 1 warm-up request. Eight users: 8 requests sent at the same moment. The longest prompt is 1,048,320 tokens for one user and 131,072 tokens for eight. Random tokens are a hard case for a speculative decoder, so decode speed on natural text can differ.
 - **What the columns mean.** The same definitions as for Qwen3.8-27B above.
 
