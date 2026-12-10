@@ -98,6 +98,7 @@ tt report issue    # a prefilled GitHub issue on the tt-cli repository
 :hidden:
 
 update
+hardware
 models
 serve
 launch
