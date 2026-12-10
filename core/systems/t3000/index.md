@@ -77,7 +77,55 @@ Please visit the [SuperMicro SuperServer SYS-740GP-TNRT](https://www.supermicro.
 
 ### Software Setup
 
-Instructions on how to set up software on TT-LoudBox are available in the [Software Setup](../../getting-started/README.md) guide.
+The Tenstorrent CLI, `tt`, installs and updates the Tenstorrent software, operates your hardware, and serves models. The steps below are the short path to a running model. For details, see [Installing Tenstorrent Software](../../getting-started/README.md) and [Serve Models](../../getting-started/serve-models.md).
+
+1. Install `tt` by following [Install the Tenstorrent CLI Dependencies](../../getting-started/README.md#install-the-tenstorrent-cli-dependencies) and [Step 1: Install the Tenstorrent CLI](../../getting-started/README.md#step-1-install-the-tenstorrent-cli), then confirm it runs:
+
+    ```bash
+    tt --version
+    ```
+
+2. Install the latest stable Tenstorrent firmware and system software. Enter your password when prompted, and answer **y** when `tt update` asks to confirm the firmware update:
+
+    ```bash
+    tt update
+    ```
+
+3. Bring `tt` itself up to date, then reboot:
+
+    ```bash
+    tt self update
+    sudo reboot
+    ```
+
+4. After the reboot, confirm that `tt` lists one row per chip: four `n150` rows on TW-02001, or eight rows on TW-02002, an `n300 L` and an `n300 R` row for each card:
+
+    ```bash
+    tt device status
+    ```
+
+5. On TW-02002, confirm the accelerators form a mesh. If the command does not report `Mesh`, follow [Step 4 of Installing Tenstorrent Software](../../getting-started/README.md#step-4-wormhole-only-configure-the-mesh-topology):
+
+    ```bash
+    tt-topology -ls
+    ```
+
+6. Log in to Hugging Face with an [access token](https://huggingface.co/settings/tokens). Most models download their weights from the Hub, and the login is needed even for models that have no license gate:
+
+    ```bash
+    tt model login
+    ```
+
+7. See the models supported on your TT-LoudBox, then serve one with TT-Studio, replacing `<model>` with a name from the list:
+
+    ```bash
+    tt model list
+    tt serve <model> --studio
+    ```
+
+    The first time you run it, `tt` fetches the latest TT-Studio release, and TT-Studio asks you to accept its terms and offers a `tt-studio` shell shortcut. When the model is ready, `tt` prints a **Web UI** address. Open it in your web browser to use the model.
+
+    On a Wormhole system, a model can be listed and still be refused by `tt serve`. To check a model before you download anything, see [Choose a Model](../../getting-started/serve-models.md#step-1-choose-a-model).
 
 ## Support
 
