@@ -102,4 +102,5 @@ models
 serve
 launch
 deploy-llms
+reference/index
 ```
