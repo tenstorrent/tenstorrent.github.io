@@ -104,7 +104,7 @@ If you have confirmed the above, and your system has been turned off for a long 
 7. After this time, the connected monitor should prompt you to begin. If it does not, raise a support ticket with us and we'll help troubleshoot.
 
 ### Why Is My Screen Blank After an Ubuntu Upgrade?
-If you accepted the "Upgrade available" dialog, your system was upgraded from Ubuntu 24.04 to Ubuntu 26.04. The TT-QuietBox 2 welcome animation is not yet compatible with Ubuntu 26.04, so the screen goes blank after the animation plays. Your data and hardware are not affected. To recover your desktop:
+If you accepted the "Upgrade available" dialog, your system was upgraded from Ubuntu 24.04 to Ubuntu 26.04. The TT-QuietBox 2 welcome animation is not yet compatible with Ubuntu 26.04, so the screen goes blank after the animation plays. Your data and hardware are not affected. To recover your system:
 
 1. Press Ctrl+Alt+F3 to switch to a text console, then log in as `ttuser` with your password.
 2. Disable the welcome animation and restart the login screen:
@@ -116,10 +116,33 @@ sudo systemctl restart gdm
 ```
 
 3. Log in from the graphical login screen as usual.
-4. Run `tt-smi -s` to confirm the Tenstorrent driver is working, then run `tt update` to rebuild the tool environments for the new Python version.
+
+Next, reinstall the Tenstorrent driver and software for the new kernel. Open a Terminal window by pressing Ctrl+Alt+T and follow these steps:
+
+4. Remove the existing Tenstorrent driver:
+
+```bash
+sudo apt remove tenstorrent-dkms
+```
+
+5. Reinstall the Tenstorrent software stack:
+
+```bash
+/bin/bash -c "$(curl -fsSL https://github.com/tenstorrent/tt-installer/releases/latest/download/install.sh)"
+```
+
+6. Close and reopen Terminal to load the updated virtual environment.
+7. Launch TT-Studio:
+
+```bash
+tt-studio
+```
+
+8. When prompted, paste in your Hugging Face access token. If you need a new token, see [Step 8: Get Access to Model Weights](./setup.md#step-8-get-access-to-model-weights).
+9. Run `tt-smi -s` to confirm the Tenstorrent driver is working.
 
 :::{warning}
-Ubuntu 26.04 is not yet a [supported operating system](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems) for TT-QuietBox 2. Your system remains usable, but is running outside our tested configuration. We are working on a way to help you downgrade back to Ubuntu 24.04. If you see the "Upgrade available" dialog on another TT-QuietBox 2, select **Don't Upgrade**.
+Ubuntu 26.04 is not yet a [supported operating system](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems) for TT-QuietBox 2. Your system remains usable, but is running outside our tested configuration. We are working on a way to help you downgrade back to Ubuntu 24.04. If you see the "Upgrade available" dialog on another TT-QuietBox 2, select **Don't Upgrade**. If you run into issues, submit a support ticket by emailing support@tenstorrent.com.
 :::
 
 
