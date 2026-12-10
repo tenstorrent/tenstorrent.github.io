@@ -1,0 +1,30 @@
+name: tt CLI reference check
+
+# Fails when the committed tt CLI reference (tt-cli/reference/) no longer matches
+# the latest released `tenstorrent` package. Regenerate with:
+#   pip install tenstorrent && python scripts/gen_cli_reference.py
+on:
+  pull_request:
+    paths:
+      - "tt-cli/reference/**"
+      - "scripts/gen_cli_reference.py"
+      - ".github/workflows/tt_cli_reference_check.yml"
+  schedule:
+    - cron: "0 13 * * 1"  # Mondays: catches a new tt release that changed the commands
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the latest tt release
+        run: pip install --upgrade tenstorrent
+      - name: Check the reference is up to date
+        run: python scripts/gen_cli_reference.py --check
