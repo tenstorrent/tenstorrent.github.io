@@ -41,6 +41,7 @@ Run `tt` on its own to see the command groups. The ones you will use most:
 | `tt launch` | Connects a web UI or a terminal coding agent to a running endpoint. | [Connecting apps](launch.md) |
 | `tt config` | Reads and writes `tt`'s own settings, such as telemetry and the update check. | [Telemetry](#telemetry) |
 | `tt report` | Collects a support bundle or opens a prefilled GitHub issue. | [Getting help](#getting-help) |
+| `tt agent` | Sets up Claude Code with the Tenstorrent skills for a goal such as deploying a model, then starts it. | [Setting up an AI agent](agent.md) |
 | `tt self` | Updates `tt` itself. | [Keeping tt up to date](#keeping-tt-up-to-date) |
 
 Every command accepts `--help`. Most also accept `--json` for machine-readable output and `--offline` to run without any network access.
@@ -101,5 +102,6 @@ update
 models
 serve
 launch
+agent
 deploy-llms
 ```
