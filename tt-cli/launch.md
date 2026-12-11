@@ -62,6 +62,30 @@ For a terminal client, `tt` confirms the served model supports tool calling, wri
 
 The full list of clients, what each one needs installed, and the options for connecting to a server on another machine are in the [client launchers guide](https://github.com/tenstorrent/tt-cli/blob/main/docs/client-launchers.md).
 
+## Preview, choose a server, and undo
+
+Every `tt launch <client>` command accepts these options:
+
+| Option | What it does |
+| :--- | :--- |
+| `--dry-run` | Shows what would be done and changes nothing. Use it to see which file `tt` would write before it writes it. |
+| `--no-exec` | Prepares the client but does not start it. |
+| `--model <name>` | Picks the served model to connect to, when more than one is running. |
+| `--port <port>` | The port the model is served on. |
+| `--url <url>` | The full OpenAI-compatible base URL, ending in `/v1`, for a server that is not running on this machine. |
+| `--force` | Connects even if the model cannot do tool calling. A terminal coding agent may then not work well. |
+| `--web` | Opens the client's web UI instead of its terminal UI, for clients that have both. |
+| `--web-port <port>` | The host port for a web UI. The default is 3000, or the next free port. |
+| `--yes` | Skips the confirmation question. |
+
+To undo what `tt` configured for a client, run:
+
+```bash
+tt launch disconnect opencode
+```
+
+`disconnect` removes the settings `tt` added and leaves the client's own data alone. Add `--dry-run` to see what it would remove first. For a web UI or Hermes' dashboard, `tt launch stop <client>` stops the service and keeps its data.
+
 ## Prefer a point-and-click experience?
 
 [TT-Studio](https://github.com/tenstorrent/tt-studio) serves models and gives you a browser interface for them in one place, without a separate `tt launch` step. It is a serving path rather than a client, so you start it with `tt serve <model> --studio`; see [Serving models](serve.md#serve-through-tt-studio).
