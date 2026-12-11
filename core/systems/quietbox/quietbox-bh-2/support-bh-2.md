@@ -138,7 +138,7 @@ sudo apt remove tenstorrent-dkms
 tt-studio
 ```
 
-8. When prompted, paste in your Hugging Face access token. If you need a new token, see [Step 8: Get Access to Model Weights](./setup.md#step-8-get-access-to-model-weights).
+8. When prompted, paste in your Hugging Face access token. If you need a new token, see [Step 8: Log In to Hugging Face](./setup.md#step-8-log-in-to-hugging-face).
 9. Run `tt-smi -s` to confirm the Tenstorrent driver is working.
 
 :::{warning}
