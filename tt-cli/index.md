@@ -39,7 +39,7 @@ Run `tt` on its own to see the command groups. The ones you will use most:
 | `tt model` | Lists the models validated for your hardware, inspects one, logs in to Hugging Face, and manages what is running. | [Finding models](models.md) |
 | `tt serve` | Serves a model as an OpenAI-compatible endpoint, directly or through TT-Studio. | [Serving models](serve.md) |
 | `tt launch` | Connects a web UI or a terminal coding agent to a running endpoint. | [Connecting apps](launch.md) |
-| `tt config` | Reads and writes `tt`'s own settings, such as telemetry and the update check. | [Telemetry](#telemetry) |
+| `tt config` | Reads and writes `tt`'s own settings, such as telemetry and the update check. | [Changing settings](config.md) |
 | `tt report` | Collects a support bundle or opens a prefilled GitHub issue. | [Getting help](#getting-help) |
 | `tt self` | Updates `tt` itself. | [Keeping tt up to date](#keeping-tt-up-to-date) |
 
@@ -102,4 +102,5 @@ models
 serve
 launch
 deploy-llms
+config
 ```
