@@ -6,7 +6,7 @@ myst:
     document-type: how-to
 ---
 
-# Top Fan Replacement Instructions
+# Radiator Fan Replacement Instructions
 
 ```{raw} html
 <style>
@@ -30,7 +30,7 @@ myst:
 
 ## Purpose
 
-This procedure explains how to replace a top fan in a TT-QuietBox 2 (Blackhole) workstation. Use it only when Tenstorrent Support recommends a fan replacement.
+This document outlines the procedure for replacing a radiator fan in a TT-QuietBox 2 (Blackhole) workstation. The radiator fans are the two fans located at the top of the chassis. This procedure should only be used when Tenstorrent Support recommends a fan replacement.
 
 Fan failure may be indicated by any of these signs:
 
@@ -70,7 +70,7 @@ Failure to unplug the workstation before any repairs could result in electric sh
 * 1× Phillips PH2 screwdriver
 
 :::{figure} ./images/qb2-fru-fan-exploded-view.jpg
-:alt: TT-QuietBox 2 chassis exploded view showing the top cover, top fans, and side panel
+:alt: TT-QuietBox 2 chassis exploded view showing the top cover, radiator fans, and side panel
 :width: 60%
 :class: fru-figure
 
@@ -81,11 +81,11 @@ Figure 2: TT-QuietBox 2 chassis exploded view.
 
 1. Confirm the workstation is disconnected from its power source.
 2. Remove the workstation's clear side panel by loosening the four (4) thumbscrews (see Figure 2).
-3. Loosen the five (5) Torx screws in the top panel (see Figure 2) to remove the top cover of the workstation. This exposes the top fan area.
+3. Loosen the five (5) Torx screws in the top panel (see Figure 2) to remove the top cover of the workstation. This will expose the radiator fan area.
 4. Disconnect each fan's cable from the system connection point. Note the routing and orientation of each cable for reassembly.
 5. Remove each top fan from its mounting location by removing the four (4) Phillips head screws (see Figure 2). Carefully take the fan out of the chassis.
 6. Unpack the replacement fan and remove its rubber feet.
-7. Place the replacement top fan in the same location and orientation as the removed fan. If the cable or extension cable does not comfortably reach the motherboard connection point, rotate the fan 90 degrees and try again.
+7. Place the replacement radiator fan in the same location and orientation as the removed fan. If the cable or extension cable does not comfortably reach the motherboard connection point, rotate the fan 90 degrees and try again.
 
 :::{warning}
 Ensure the replacement fan is installed with the blade assembly facing upwards, in the same orientation as the removed fan. Contact Tenstorrent Support if the fan cable does not reach the connection point in any orientation.
@@ -101,7 +101,7 @@ Ensure the replacement fan is installed with the blade assembly facing upwards, 
 After the replacement, confirm the following before returning the system to normal use:
 
 * The system powers on normally.
-* Both top fans run smoothly, with no rattling or abnormal noise.
+* Both radiator fans run smoothly, with no rattling or abnormal noise.
 * Warm air exhausts from the top of the chassis under load.
 
 ## Contact Tenstorrent Support

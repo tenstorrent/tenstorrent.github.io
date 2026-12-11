@@ -13,7 +13,7 @@ This page contains replacement procedures for field replaceable units (FRUs) in 
 
 Use these instructions only after you have contacted Tenstorrent support, and have been directed by Tenstorrent representative to perform a field repair.
 
-If you need to open a support request, or have any additional questions about a field repair, please [raise a support request](https://tenstorrent.atlassian.net/servicedesk/customer/portal/1). We would be happy to help.
+If you need to open a support request, or have any additional questions about a field repair, please email us at support@tenstorrent.com. We would be happy to help.
 
 ## Procedures
 
