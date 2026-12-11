@@ -132,16 +132,16 @@ sudo apt remove tenstorrent-dkms
 ```
 
 6. Close and reopen Terminal to load the updated virtual environment.
-7. Launch TT-Studio:
-
-```bash
-tt-studio
-```
-
-8. Log in to Hugging Face again. Run the command below, select **Paste an access token**, then paste your token and press Enter. If you need a new token, see [Step 8: Log In to Hugging Face](./setup.md#step-8-log-in-to-hugging-face).
+7. Log in to Hugging Face again. Run the command below, select **Paste an access token**, then paste your token and press Enter. If you need a new token, see [Step 8: Log In to Hugging Face](./setup.md#step-8-log-in-to-hugging-face).
 
 ```bash
 tt model login
+```
+
+8. Launch TT-Studio:
+
+```bash
+tt-studio
 ```
 
 9. Run `tt-smi -s` to confirm the Tenstorrent driver is working.
