@@ -138,13 +138,7 @@ sudo apt remove tenstorrent-dkms
 tt model login
 ```
 
-8. Launch TT-Studio:
-
-```bash
-tt-studio
-```
-
-9. Run `tt-smi -s` to confirm the Tenstorrent driver is working.
+8. Run `tt-smi -s` to confirm the Tenstorrent driver is working.
 
 :::{warning}
 Ubuntu 26.04 is not yet a [supported operating system](https://docs.tenstorrent.com/getting-started/README.html#supported-operating-systems) for TT-QuietBox 2. Your system remains usable, but is running outside our tested configuration. We are working on a way to help you downgrade back to Ubuntu 24.04. If you see the "Upgrade available" dialog on another TT-QuietBox 2, select **Don't Upgrade**. If you run into issues, submit a support ticket by emailing support@tenstorrent.com.
