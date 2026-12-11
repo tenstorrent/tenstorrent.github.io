@@ -127,6 +127,15 @@ tt-studio --stop                 # stop TT-Studio, keeping its data
 
 **`tt serve` fails with "Access to model … is restricted", or the download stops with "requires approval".** The model is gated and your Hugging Face account has not been granted access yet, or the login on this machine is for a different account. Accept the license on the model's Hub page, wait for the owner to approve the request if the model requires that, check `tt model login`, and serve again. `tt model logs <model>` shows the server's own output for any failed start.
 
+**The server stops a few seconds after it starts, and `tt model logs <model>` shows a `401` error, `RepositoryNotFoundError`, and "OAuth token has expired", even for a model that is not gated.** The Hugging Face token saved on this machine has expired. `tt` hands the saved token to the server as it is, so the server is refused and reports a missing repository, which is a misleading message for an expired token. You can confirm the cause without printing the token: run `head -c 9 ~/.cache/huggingface/token`. If it prints `hf_oauth_`, the saved token is a short-lived OAuth token. (If you moved the Hugging Face cache with `HF_HOME` or `paths.hf_model_cache_directory`, look in that directory.) `hf auth whoami` can still work, because the `hf` tool refreshes its own token. To fix it, create a read token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) and give it to `tt` through the environment. `tt` uses `HF_TOKEN` from your shell before the saved login:
+
+```bash
+read -rs HF_TOKEN && export HF_TOKEN
+tt serve <model> --dry-run   # the HF token row should read: from the shell (HF_TOKEN)
+```
+
+Paste the token at the silent prompt, then serve as usual. Run `unset HF_TOKEN` when you are done, or add the export to your shell profile if you want it to last.
+
 **A serve fails with "Try resetting the board".** Run `tt device reset` and serve again, as described above.
 
 **`tt serve` says the model did not report ready within 60 minutes.** A cold start of a large model compiles for your hardware and can be slow. Check whether it is still making progress with `tt model logs <model> --follow`; `tt model ps` reports it `healthy` once it answers. If the log shows an error, stop the server with `tt model stop <model>`.
