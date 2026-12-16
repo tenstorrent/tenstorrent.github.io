@@ -163,7 +163,9 @@ Note: Only use certified HDMI cables with the TT-QuietBox 2. Using non-certified
 ```{figure} ./qb2-power-button.jpg
 :width: 40%
 ```
-
+:::{note}
+If your screen remains black after turning on, the system is likely re-training the DRAM. This will likely take about 5 minutes, but may take up to twenty. Please do not interrupt or power down the workstation during this process.
+:::
 ---
 
 ## Step 3. First-Time Log In
