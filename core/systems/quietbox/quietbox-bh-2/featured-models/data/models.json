@@ -77,6 +77,80 @@
       }
     ]
   },
+  "qwen4-35b-a3b": {
+    "title": "Qwen4-35B-A3B",
+    "vendor": "Qwen",
+    "context": 1048576,
+    "users": 8,
+    "sweep": "qwen4-35b-a3b-sweep.csv",
+    "accuracy": [
+      {
+        "name": "AIME 2025",
+        "about": "Competition math, 30 problems",
+        "measured": 96.7,
+        "items": "29 of 30",
+        "published": 96.7,
+        "published_label": "Reference",
+        "source": "card",
+        "published_term": "Reference",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, 8 requests in flight, 65,536-token reply budget"
+      },
+      {
+        "name": "GPQA Diamond",
+        "about": "Graduate-level science questions",
+        "measured": 88.9,
+        "items": "176 of 198",
+        "published": 86.9,
+        "published_label": "Published by Qwen",
+        "source": "card",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, reasoning effort high, 8 requests in flight, 81,920-token reply budget"
+      },
+      {
+        "name": "SWE-bench Verified, 100 tasks",
+        "about": "Fixing real GitHub issues with an agent harness",
+        "measured": 78.0,
+        "items": "78 of 100",
+        "published": 75.0,
+        "published_label": "Reference",
+        "source": "card",
+        "published_term": "Reference",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, 8 requests in flight, mini-swe-agent harness"
+      },
+      {
+        "name": "MMMU-Pro Vision, 200 questions",
+        "about": "Exam questions given only as images, 10 options each",
+        "measured": 76.5,
+        "items": "153 of 200",
+        "published": 79.5,
+        "published_label": "Reference",
+        "source": "card",
+        "published_term": "Reference",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, 8 requests in flight, 16K-token reply budget, images up to 1024 x 1024"
+      },
+      {
+        "name": "IFBench",
+        "about": "Following detailed instructions exactly, loose scoring",
+        "measured": 54.0,
+        "error": 2.9,
+        "items": "300 of 300",
+        "published": null,
+        "published_label": "Not published by Qwen",
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, reasoning effort high, 393,216-token reply budget, 8 requests in flight, one sample per item"
+      },
+      {
+        "name": "LiveCodeBench v6",
+        "about": "Programming problems run against their tests",
+        "measured": 72.6,
+        "error": 3.4,
+        "items": "175 of 175",
+        "published": null,
+        "published_label": "Not published by Qwen",
+        "source": "campaign",
+        "settings": "temperature 1.0, top_p 0.95, top_k 20, thinking on, reasoning effort high, 393,216-token reply budget, 8 requests in flight, one sample per item"
+      }
+    ]
+  },
   "gemma4-31b": {
     "title": "Gemma 4 31B",
     "vendor": "Google",
