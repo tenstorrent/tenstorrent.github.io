@@ -21,12 +21,7 @@ Ensure your TT-LoudBox (Blackhole) is successfully rack-mounted and powered on b
 
 TT-LoudBox ships without an operating system (OS) installed. We recommend installing Ubuntu 22.04 (Jammy Jellyfish), or your preferred OS. Instructions for installing Ubuntu can be found [here](https://ubuntu.com/tutorials/install-ubuntu-server#1-overview).
 
-If you choose to install Ubuntu 22.04, here is how to get started:
-
-When the Ubuntu login prompt appears, enter the following default credentials:
-
-Username: ttuser  
-Password: ttuser
+Once installation is complete, log in with the username and password you created during installation.
 
 ### Optional: Accessing the Base Management Controller (BMC) 
 
