@@ -156,21 +156,24 @@ You can either enter the system's BIOS/UEFI setup to adjust the boot order or en
 - Select your USB flash drive
 - Follow the on-screen Ubuntu installation prompts
 
-#### **Optional: Accessing the Base Management Controller (BMC)**
+#### **Securing the Base Management Controller (BMC)**
 
-This section describes an optional process to access the Base Management Controller (BMC) included with the system. The BMC runs independently of the host operating system, so you can reach it from any computer on the management network, including while the workstation is powered off or has no operating system installed. To log in using the system's BMC, complete these steps:
+This step is required. Log in to the Base Management Controller (BMC) included with the system and change its password before you put the system into use. The BMC runs independently of the host operating system, so you can reach it from any computer on the management network, including while the workstation is powered off or has no operating system installed. To log in to the BMC and change its password, complete these steps:
 
 1.  Connect an additional Ethernet cable to the BMC management port on the rear panel of your system, shown in **Step 2: Setting Up the Hardware** above.
 2.  Find the address the BMC obtained over DHCP, using either method:
     *   **From the host operating system**, run `sudo ipmitool lan print 1` and note the **IP Address** field. If the command is unavailable, install it with `sudo apt install ipmitool`.
     *   **From the BIOS**, restart the system, press the `F2` or `Delete` key during Power-On-Self-Test (POST), and go to **Server Management** → **BMC Network Configuration**. The address is listed as **Station IP Address**.
 3.  From a computer on the same network as the BMC management port, open a web browser and go to `https://<bmc-ip-address>`, replacing the placeholder with the address from the previous step.
-4.  When prompted, enter the following default credentials:
-    *   **Username**: **admin**
-    *   **Password**: **ZTSI-00024**
+4.  When prompted, log in with the BMC username and password that Tenstorrent emailed to you when your system shipped. If you cannot find that email, [raise a support request](https://tenstorrent.atlassian.net/servicedesk/customer/portal/1).
+5.  Change the BMC password. In the BMC web interface, go to **Settings** → **User Management**, select the user you logged in as, enter a new password in the **Password** and **Confirm Password** fields, and save the change. Use a strong password that you do not use anywhere else.
+
+:::{warning}
+Changing the BMC password is required. The BMC gives full remote control of the system, including power, console, and firmware, to anyone who can reach its network port and log in. Do not leave the factory-set password in place, and keep the BMC management port on a trusted network.
+:::
 
 :::{note}
-These are the BMC credentials set for TT-QuietBox. Do not use the manufacturer default credentials listed in the ASRock Rack SIENAD8-2L2T motherboard manual.
+TT-QuietBox has its own BMC credentials. Do not use the manufacturer default credentials listed in the ASRock Rack SIENAD8-2L2T motherboard manual.
 :::
 
 ### **Step 4: Verifying System Recognition of Wormhole n300 Accelerators**
