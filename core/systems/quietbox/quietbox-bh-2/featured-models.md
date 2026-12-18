@@ -70,7 +70,7 @@ A token is the unit of text a model reads and writes, usually a short word or pa
 (qwen4-35b-a3b-accuracy)=
 ### Accuracy
 
-The following are some common evals that we run on Tenstorrent model implementations, compared to the results that the model lab published.
+The following are some common evals that we run on Tenstorrent model implementations, compared to the results that the model lab published, or to a reference score where the lab published none.
 
 ```{raw} html
 :file: featured-models/qwen4-35b-a3b/accuracy.html
