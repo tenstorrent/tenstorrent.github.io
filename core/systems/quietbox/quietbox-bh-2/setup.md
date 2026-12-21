@@ -163,22 +163,28 @@ Note: Only use certified HDMI cables with the TT-QuietBox 2. Using non-certified
 ```{figure} ./qb2-power-button.jpg
 :width: 40%
 ```
-
+:::{note}
+If your screen remains black after turning on, the system is likely re-training the DRAM. This will likely take about 5 minutes, but may take up to twenty. Please do not interrupt or power down the workstation during this process.
+:::
 ---
 
 ## Step 3. First-Time Log In
 
 Once your system is booted up, the login prompt will appear.
 
-Enter the default password: **ttuser**
+Enter the default password from the welcome email that Tenstorrent sent you after your purchase. If you cannot find that email, [raise a support request](https://tenstorrent.atlassian.net/servicedesk/customer/portal/1).
 
 ## Step 4. Change Default Password
 
-After logging in, open a Terminal window by pressing Ctrl+Alt+T and follow these steps to change your password from the public default: 
+This step is required. After logging in, open a Terminal window by pressing Ctrl+Alt+T and follow these steps to change your password from the default:
 
 1. Run command: `passwd`
-2. Enter current password: **ttuser**
-3. Enter new password of your choosing and hit enter to confirm the change.
+2. Enter the current password, which is the default password you used to log in.
+3. Enter a new password of your choosing, then enter it again to confirm the change.
+
+:::{warning}
+Do not connect TT-QuietBox 2 to a network you do not fully control until you have changed the default password.
+:::
 
 ## Step 5. Setup and Confirm Internet Connection
 TT-QuietBox 2 can be connected to the internet via WiFi or Ethernet cable. For faster model downloads, we recommend a direct Ethernet connection.
