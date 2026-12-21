@@ -27,7 +27,7 @@ Before you begin, ensure your host machine meets the following prerequisites:
 
 ### **Supported Operating Systems**
 
-Tenstorrent recommends Ubuntu LTS for all Tenstorrent software.
+Tenstorrent recommends Ubuntu LTS for all Tenstorrent software. **Do not** upgrade to Ubuntu 26.04 until it is added as an officially supported operating system in the table below.
 
 | Operating system | Status |
 |---|---|
