@@ -101,6 +101,8 @@ tt model info <namespace>/<name>    # the bundle's manifest and a compatibility 
 tt serve <namespace>/<name>         # served through the Tenstorrent model manager
 ```
 
+`tt model profiles <namespace>/<name>` shows a bundle's serve profiles and which one is the default. It applies to bundles only. For a catalog model such as Qwen3-32B it stops with a usage error and points you to `tt model info`, because catalog models are configured by the released spec, not by a bundle manifest.
+
 `tt` checks that the bundle was built for your chip architecture and that your system has enough chips before it serves, and asks for confirmation before it serves a bundle that has not been verified. Tenstorrent does not test or maintain community bundles. The [community models guide](https://github.com/tenstorrent/tt-cli/blob/main/docs/community-models.md) explains how bundles are packaged, published, and pulled, and how to publish one of your own.
 
 ## Manage what is running and what is on disk
@@ -113,4 +115,4 @@ tt model rm <model>            # remove a model's local artifacts, keeping its w
 tt model rm <model> --include-weights   # remove the weights too
 ```
 
-`tt model curl` sends a chat completion to a running LLM server; see [Serving models](serve.md#send-a-first-request).
+`tt model check` sends the model that is being served a request that suits what it does: a chat completion for a language model, a sample image for a vision model, a generation request for an image model. See [Serving models](serve.md#send-a-first-request).

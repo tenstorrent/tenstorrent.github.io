@@ -55,13 +55,13 @@ To watch the raw server log while you wait, run `tt model logs <model> --follow`
 
 ## Send a first request
 
-The endpoint speaks the OpenAI API on port 20000, so any OpenAI-compatible client can use it: point the client at `http://localhost:20000/v1` with any value for the API key. For an LLM, `tt model curl` sends a chat completion without any JSON on your part:
+The endpoint speaks the OpenAI API on port 20000, so any OpenAI-compatible client can use it: point the client at `http://localhost:20000/v1` with any value for the API key. For an LLM, `tt model check` sends a chat completion without any JSON on your part:
 
 ```bash
-tt model curl "In one sentence, what is Tenstorrent?" --max-tokens 2048
+tt model check "In one sentence, what is Tenstorrent?" --max-tokens 2048
 ```
 
-`tt model curl` asks the server which model it is serving, sends your prompt, and prints the server's JSON chat completion. Any option it does not recognize goes straight into the request body, which is how `--max-tokens` reaches the server. Qwen3.8-27B is a reasoning model: it thinks first, in a separate `reasoning` field of the reply, and then answers in `content`, and its default budget of 64 tokens is used up by the thinking, which is why the example raises it. Add `--print` to see the equivalent `curl` command instead of sending it.
+`tt model check` asks the server which model it is serving, sends your prompt, and prints the server's JSON chat completion. Any option it does not recognize goes straight into the request body, which is how `--max-tokens` reaches the server. Qwen3.8-27B is a reasoning model: it thinks first, in a separate `reasoning` field of the reply, and then answers in `content`, and its default budget of 64 tokens is used up by the thinking, which is why the example raises it. Add `--print` to see the equivalent `curl` command instead of sending it. Earlier releases called this command `tt model curl`; it still works as a hidden alias, but `tt model check` is the name to use.
 
 Which route an application calls depends on the kind of model:
 
