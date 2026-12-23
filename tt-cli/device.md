@@ -101,6 +101,18 @@ Reset ALL devices? Running workloads will be interrupted. [y/N]
 
 Pass `--yes` to skip the question. In a script, with `--json`, or with no terminal attached, `tt` does not ask and refuses unless you pass `--yes`.
 
+A reset of all four devices on a TT-QuietBox 2 prints:
+
+```text
+$ tt device reset --yes
+Resetting ALL devices …
+Resetting all PCI devices: [0, 1, 2, 3]
+ Re-initializing boards after reset....
+Reset complete (ALL devices).
+```
+
+It did not ask for a password on this TT-QuietBox 2. If your system needs elevated rights for a reset, `tt` uses the command in the `tools.sudo_command` setting. Run `tt device status` afterwards to confirm that all devices are back with `DRAM` `True`.
+
 Reset when a device is stuck after a failed run, and after you stop a model that used the devices, for example before you start TT-Studio. Stop the model first with `tt model stop`.
 
 ## Watch the devices live
