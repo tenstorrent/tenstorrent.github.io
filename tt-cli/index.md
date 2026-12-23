@@ -91,7 +91,7 @@ tt report bundle   # a redacted support bundle, attached to a prefilled email to
 tt report issue    # a prefilled GitHub issue on the tt-cli repository
 ```
 
-`tt report bundle` collects your environment details, a TT-SMI snapshot, and recent logs, with paths and identifiers redacted. `tt report issue` opens a GitHub issue with the environment details already filled in. For anything the documentation does not cover, [raise a support request](https://tenstorrent.atlassian.net/servicedesk/customer/portal/1).
+`tt report bundle` collects your environment details, a TT-SMI snapshot, and recent logs, with paths and identifiers redacted. `tt report issue` opens a GitHub issue with the environment details already filled in. [Getting Help with tt report](report.md) explains what each command collects. For anything the documentation does not cover, [raise a support request](https://tenstorrent.atlassian.net/servicedesk/customer/portal/1).
 
 ```{toctree}
 :maxdepth: 1
@@ -100,6 +100,7 @@ tt report issue    # a prefilled GitHub issue on the tt-cli repository
 update
 models
 serve
+report
 launch
 deploy-llms
 ```
