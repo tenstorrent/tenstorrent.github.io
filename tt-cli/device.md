@@ -111,6 +111,28 @@ tt device top
 
 `top` hands the terminal to the interactive TT-SMI interface. Press **Q** to leave it.
 
+## If `tt` says TT-SMI is not installed
+
+On a machine where no one has run `tt update` for your user, `status` and `info` stop with:
+
+```text
+error [TOOL_MISSING]
+Required tool 'tt-smi' is not installed.
+→ Run `tt update` to install the latest Tenstorrent system software.
+```
+
+`tt` uses its own copy of TT-SMI and does not use the one in `/usr/bin`. On some systems the `/usr/bin` copy is too old to run and fails with `No module named tt_umd`, so running `tt-smi` by hand does not help either.
+
+The normal fix is `tt update`, which installs TT-SMI together with the rest of the tested stack. It changes the whole system, though: the driver, the firmware, and the system packages. On a machine that other people use, you may not be allowed to do that. In that case, install TT-SMI for your own user only and tell `tt` where it is:
+
+```bash
+uv tool install tt-smi==6.7.0
+tt config set tools.override.tt-smi ~/.local/bin/tt-smi
+tt device status
+```
+
+6.7.0 is the version `tt` 1.3.1 is tested with. This changes nothing outside your home directory. To go back, delete the `tools.override.tt-smi` line from your config file (`tt config path` shows where it is) and run `uv tool uninstall tt-smi`.
+
 ## If a command hangs
 
 `status`, `info`, and `tt model list` all wait for TT-SMI. On a machine whose software is far behind the `tt` release, TT-SMI can take so long that the command seems to hang. Stop it with Ctrl-C, run `tt update --dry-run` to see what is out of date, and run `tt update` to bring the stack to the tested set. Updating can reset the devices and change the driver and firmware, so do it on a machine you are free to restart.
