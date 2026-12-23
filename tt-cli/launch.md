@@ -78,13 +78,53 @@ Every `tt launch <client>` command accepts these options:
 | `--web-port <port>` | The host port for a web UI. The default is 3000, or the next free port. |
 | `--yes` | Skips the confirmation question. |
 
+`--dry-run` shows what `tt` found and the exact commands it would run. This is the output for Open WebUI with Qwen3-32B being served on a TT-QuietBox 2:
+
+```text
+$ tt launch openwebui --dry-run
+              tt launch openwebui — would connect
+┌───────────────────────┬──────────────────────────────────────┐
+│ model                 │ Qwen/Qwen3-32B  (Qwen3-32B)          │
+│ endpoint              │ http://127.0.0.1:20000/v1            │
+│ tool-call parser      │ hermes                               │
+│ container             │ tt-open-webui (absent)               │
+│ image                 │ ghcr.io/open-webui/open-webui:main   │
+│ endpoint in container │ http://host.docker.internal:20000/v1 │
+│ open                  │ http://localhost:3000                │
+└───────────────────────┴──────────────────────────────────────┘
+
+commands:
+docker pull ghcr.io/open-webui/open-webui:main
+docker run -d --name tt-open-webui -p 3000:8080 ... ghcr.io/open-webui/open-webui:main
+```
+
+The commands are shortened here. `tt` prints them in full.
+
+To stop a web UI, run `tt launch stop`. It stops the container, keeps its data, and does not touch the model:
+
+```text
+$ tt launch stop openwebui
+tt-open-webui
+Stopped container tt-open-webui; its data is kept.
+```
+
+`tt launch list` then shows the client as `stopped`, and `tt model ps` still shows the model as `healthy`. Port 3000 is free again, for example for TT-Studio.
+
 To undo what `tt` configured for a client, run:
 
 ```bash
 tt launch disconnect opencode
 ```
 
-`disconnect` removes the settings `tt` added and leaves the client's own data alone. Add `--dry-run` to see what it would remove first. For a web UI or Hermes' dashboard, `tt launch stop <client>` stops the service and keeps its data.
+`disconnect` removes the settings `tt` added and leaves the client's own data alone. Add `--dry-run` to see what it would remove first. For a web UI it removes the container and keeps the data volume:
+
+```text
+$ tt launch disconnect openwebui --dry-run
+Would undo: remove the tt-open-webui container (its data volume
+tt-open-webui-data is kept)
+```
+
+For Hermes' dashboard, `tt launch stop <client>` stops the service and keeps its data.
 
 ## Prefer a point-and-click experience?
 
