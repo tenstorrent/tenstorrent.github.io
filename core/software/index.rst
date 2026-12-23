@@ -8,6 +8,13 @@ the lower layers are available when you need finer control.
 .. raw:: html
 
    <div class="tt-doc-card-grid">
+     <a class="tt-doc-card" href="operating/index.html">
+       <span class="tt-doc-card-img"><img src="../_static/svg/software.svg" alt="Operating Software" /></span>
+       <span class="tt-doc-card-text">
+         <span class="tt-doc-card-title">Operating Software</span>
+         <span class="tt-doc-card-desc">Run your hardware and serve models with the Tenstorrent CLI (<code>tt</code>) and TT-Studio.</span>
+       </span>
+     </a>
      <a class="tt-doc-card" href="../forge/index.html">
        <span class="tt-doc-card-img"><img src="../_static/svg/tt-forge.svg" alt="TT-Forge" /></span>
        <span class="tt-doc-card-text">
@@ -62,6 +69,7 @@ the lower layers are available when you need finer control.
 Choosing your entry point
 -------------------------
 
+- **Operate your hardware and serve models** → **Operating Software** (``tt`` and TT-Studio).
 - **Compile a model** from PyTorch, JAX, or ONNX → **TT-Forge** (recommended start).
 - **Build networks in Python** from pre-optimized ops → **TT-NN**.
 - **Author custom fused operations** → **TT-Lang**.
