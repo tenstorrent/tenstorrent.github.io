@@ -127,7 +127,7 @@ tt-studio --stop                 # stop TT-Studio, keeping its data
 
 **`tt serve` fails with "Access to model … is restricted", or the download stops with "requires approval".** The model is gated and your Hugging Face account has not been granted access yet, or the login on this machine is for a different account. Accept the license on the model's Hub page, wait for the owner to approve the request if the model requires that, check `tt model login`, and serve again. `tt model logs <model>` shows the server's own output for any failed start.
 
-**The server stops a few seconds after it starts, and `tt model logs <model>` shows a `401` error, `RepositoryNotFoundError`, and "OAuth token has expired", even for a model that is not gated.** The Hugging Face token saved on this machine has expired. `tt` hands the saved token to the server as it is, so the server is refused and reports a missing repository, which is a misleading message for an expired token. You can confirm the cause without printing the token: run `head -c 9 ~/.cache/huggingface/token`. If it prints `hf_oauth_`, the saved token is a short-lived OAuth token. (If you moved the Hugging Face cache with `HF_HOME` or `paths.hf_model_cache_directory`, look in that directory.) `hf auth whoami` can still work, because the `hf` tool refreshes its own token. To fix it, create a read token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) and give it to `tt` through the environment. `tt` uses `HF_TOKEN` from your shell before the saved login:
+**The server stops a few seconds after it starts, and `tt model logs <model>` shows a `401` error, `RepositoryNotFoundError`, and "OAuth token has expired", even for a model that is not gated.** The Hugging Face token saved on this machine has expired. `tt` hands the saved token to the server as it is, so the server is refused and reports a missing repository, which is a misleading message for an expired token. You can confirm the cause without printing the token: run `head -c 9 ~/.cache/huggingface/token`. If it prints `hf_oauth_`, the saved token is a short-lived OAuth token. (If you moved the Hugging Face cache with `HF_HOME` or `paths.hf_model_cache_directory`, look in that directory.) `hf auth whoami` can still work, because the `hf` tool refreshes its own token. To fix it, create a token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) and give it to `tt` through the environment. A read token is enough for a model that is not gated, and so was a fine-grained token in our test. `tt` uses `HF_TOKEN` from your shell before the saved login:
 
 ```bash
 read -rs HF_TOKEN && export HF_TOKEN
@@ -135,6 +135,12 @@ tt serve <model> --dry-run   # the HF token row should read: from the shell (HF_
 ```
 
 Paste the token at the silent prompt, then serve as usual. Run `unset HF_TOKEN` when you are done, or add the export to your shell profile if you want it to last.
+
+**The server stops while it loads the weights, and the log says `device timeout, potential hang detected, the device is unrecoverable`.** The devices were left in a bad state, for example by an earlier run that was killed. Make sure nothing else is using them (`tt model ps`), run `tt device reset`, and serve again. On a TT-QuietBox 2, Qwen3-32B started in about 7 minutes after the reset, with the weights and the image already downloaded.
+
+**The first serve stops while it pulls the container image, with `failed to copy` and a `pkg-containers.githubusercontent.com` address in the log.** The download from the container registry was interrupted. Run the same `tt serve` command again: the weights that finished downloading stay in the cache, and the image is pulled again.
+
+**The log ends with `tar: /cache_root/logs: Cannot open: No such file or directory`.** This line is not the cause. It comes from a step that collects diagnostic reports after a run, and it appears when there are none. Look further up in the log for the real error.
 
 **A serve fails with "Try resetting the board".** Run `tt device reset` and serve again, as described above.
 
