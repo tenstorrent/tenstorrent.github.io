@@ -34,7 +34,7 @@ Run `tt` on its own to see the command groups. The ones you will use most:
 | Group | What it does | More |
 | :--- | :--- | :--- |
 | `tt update` | Installs and updates the system software stack: driver, firmware, HugePages, TT-SMI, TT-Flash, and a container runtime. | [Updating the stack](update.md) |
-| `tt device` | Shows the devices in the machine with live telemetry (`status`), their firmware and board details (`info`), and resets them (`reset`). | [Installing Tenstorrent Software](https://docs.tenstorrent.com/getting-started/README.html#step-3-verify-your-hardware) |
+| `tt device` | Shows the devices in the machine with live telemetry (`status`), their firmware and board details (`info`), and resets them (`reset`). | [Checking devices](device.md) |
 | `tt smi` | Hands the terminal to the interactive TT-SMI interface. Press **Q** to leave it. | |
 | `tt model` | Lists the models validated for your hardware, inspects one, logs in to Hugging Face, and manages what is running. | [Finding models](models.md) |
 | `tt serve` | Serves a model as an OpenAI-compatible endpoint, directly or through TT-Studio. | [Serving models](serve.md) |
@@ -99,6 +99,7 @@ tt report issue    # a prefilled GitHub issue on the tt-cli repository
 
 update
 models
+device
 serve
 launch
 deploy-llms
