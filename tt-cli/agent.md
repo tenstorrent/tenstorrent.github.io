@@ -85,7 +85,29 @@ A fresh install is not on your `PATH` until you open a new shell. `tt agent` als
 tt agent deploy --no-launch
 ```
 
-The plugins are installed, and `tt` prints the `claude` command to start when you are ready. Anything you put after `--` goes to `claude` unchanged:
+The plugins are installed, and `tt` prints the `claude` command to start when you are ready. This is the output on a TT-QuietBox 2 where Claude Code was not installed yet, run with `--yes` so that it did not ask before installing Claude Code (trimmed):
+
+```text
+$ tt agent deploy --no-launch --yes
+Installing Claude Code native build latest…
+✔ Claude Code successfully installed!
+  Version: 2.1.357
+  Location: ~/.local/bin/claude
+
+Deploy a model on your Tenstorrent hardware: loading host discovery and
+deployment readiness for inference on this machine.
+$ claude plugin marketplace add tenstorrent/skills
+Adding marketplace…SSH not configured, cloning via HTTPS: https://github.com/tenstorrent/skills.git
+✔ Successfully added marketplace: tenstorrent-skills (declared in user settings)
+$ claude plugin install tt-serve-model@tenstorrent-skills
+✔ Successfully installed plugin: tt-serve-model@tenstorrent-skills (scope: user)
+
+Plugins are installed. Start Claude Code with `claude`.
+```
+
+`claude plugin list` then shows `tt-serve-model@tenstorrent-skills` (version 0.2.0 here) as enabled for your user. The marketplace is cloned over HTTPS, so no GitHub SSH key is needed. Nothing outside your home directory changes, and no `sudo` is used.
+
+Anything you put after `--` goes to `claude` unchanged:
 
 ```bash
 tt agent deploy -- --resume
