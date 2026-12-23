@@ -54,7 +54,16 @@ On Linux this is `~/.config/tenstorrent/config.toml`. To open the file in your e
 tt config set update.check false
 ```
 
-`tt config set` takes a dotted key and a value. It works out whether the value is a boolean, a number, or a string, and it keeps the comments in your file. If you mistype a key, `tt` warns that it does not recognize it.
+`tt config set` takes a dotted key and a value. It works out whether the value is a boolean, a number, or a string, and it keeps the comments in your file. It accepts only the documented keys, and `tools.override.<tool>`. A key it does not know is an error, so a typo cannot slip in:
+
+```text
+error [CONFIG]
+Unknown config key: 'bogus.key'.
+Only documented keys (and tools.override.<tool>) are accepted.
+→ Run `tt config list` to see all available keys.
+```
+
+The command exits with code 9. If you add an unknown key to the file by hand, `tt config list` shows it as `(unrecognized - ignored)`.
 
 You can also edit the file in any editor. Put a key inside its own `[table]`: TOML assigns a key added at the end of the file to the last table, not the one you meant. `tt config set` does this for you.
 
