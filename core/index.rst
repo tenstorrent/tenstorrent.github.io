@@ -31,6 +31,7 @@ Tenstorrent
    :maxdepth: 2
 
    Overview <software/index>
+   Operating Software <software/operating/index>
    forge/index
    TT-XLA <https://docs.tenstorrent.com/tt-xla/>
    TT-NN™ <https://docs.tenstorrent.com/tt-metal/latest/ttnn/>
