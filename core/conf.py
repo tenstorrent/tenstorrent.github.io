@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 project = 'Home'
-copyright = '2026, Tenstorrent Holdings Inc.'
+copyright = '2026, Tenstorrent AI ULC'
 author = 'Tenstorrent'
 release = '1.0'
 
