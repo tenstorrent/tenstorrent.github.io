@@ -15,7 +15,7 @@ The Tenstorrent T7000 system package includes:
 | **CPU**                           | 2x AMD EPYC™ Rome 7352 (24C/48T ea., up to 3.2 Ghz, 155W TDP, [AMD](https://www.amd.com/en/products/cpu/amd-epyc-7352)) |
 | **Memory**                        | 1TB (32x32 GB) DDR4-3200 ECC RDIMM (No Slots Free)           |
 | **Storage**                       | 2x1 TB U.2 NVMe PCIe 4.0 x4                                  |
-| **Tensix Processors**             | 8x Tenstorrent Wormhole™ n150s Tensix Processor              |
+| **Tensix Processors**             | 8x Tenstorrent Wormhole n150s Tensix Processor              |
 | **Cables**                        | 8x QSFP-DD 400GbE Cable, 2ft/0.6m<br />4x QSFP-DD 400GbE Cable, 3ft/1m |
 | **Host System Connectivity**      | 2x RJ45 1000Base-T via CPU<br />2x 100GbE QSFP56 via NVIDIA ConnectX-6 VPI<br />2x USB 3.0 (5 Gbps) Type-A<br />1x VGA |
 | **Tensix Processor Connectivity** | 16x QSFP-DD Active 200G (8 per card)<br />*Connects to other Wormhole Tensix Processors only.* |

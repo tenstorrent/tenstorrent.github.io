@@ -26,7 +26,7 @@ faq
 | Install a card and connect power | {doc}`Installing a Card <installation>` |
 | Link 2, 4, or 8 cards together | {doc}`Multi-Card Topologies <multi-card-topologies>` |
 | Fix enumeration, power, thermal, or cabling problems | {doc}`FAQ and Troubleshooting <faq>` |
-| Install drivers, firmware, and TT-Metalium™ | {doc}`Installing Tenstorrent Software </getting-started/README>` |
+| Install drivers, firmware, and TT-Metalium | {doc}`Installing Tenstorrent Software </getting-started/README>` |
 :::
 
 ## Choosing a Card

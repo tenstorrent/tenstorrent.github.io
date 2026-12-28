@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    product-name: tt (Tenstorrent CLI), tt-cli, TT-Studio, TT-Inference-Server, TT-QuietBox®, TT-LoudBox, Wormhole™ Networked AI Processor, Blackhole® Networked AI Processor, n150s, n150d, n300s, n300d, p100a, p150a, p150b, p300a
+    product-name: tt (Tenstorrent CLI), tt-cli, TT-Studio, TT-Inference-Server, TT-QuietBox, TT-LoudBox, Wormhole Networked AI Processor, Blackhole Networked AI Processor, n150s, n150d, n300s, n300d, p100a, p150a, p150b, p300a
     technology-concepts: model serving, LLM, diffusion, image generation, video generation, speech recognition, text to speech, computer vision, embeddings, OpenAI-compatible API, Hugging Face
     document-type: how-to
 ---
@@ -45,7 +45,7 @@ The commands do not change from one model to the next. What changes is what they
 :::{admonition} Wormhole multi-card systems need a mesh topology
 :class: warning
 
-On a Wormhole TT-QuietBox® or TT-LoudBox™, run `tt-topology -ls` and confirm it reports `Mesh`. If it reports `Isolated`, complete [Step 4 of Installing Tenstorrent Software](./README.md#step-4-wormhole-only-configure-the-mesh-topology) first; it takes about two minutes and resets the chips. Without it, every serve on this page stops at `validating system software` with `ModelSpec requires SystemTopology.MESH, detected ISOLATED`.
+On a Wormhole TT-QuietBox or TT-LoudBox, run `tt-topology -ls` and confirm it reports `Mesh`. If it reports `Isolated`, complete [Step 4 of Installing Tenstorrent Software](./README.md#step-4-wormhole-only-configure-the-mesh-topology) first; it takes about two minutes and resets the chips. Without it, every serve on this page stops at `validating system software` with `ModelSpec requires SystemTopology.MESH, detected ISOLATED`.
 :::
 
 ---
@@ -471,8 +471,8 @@ Now that your model is running:
 * **Connect an application to it** with `tt launch`. [Open WebUI](https://github.com/open-webui/open-webui) and [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) give you a chat interface in the browser; OpenCode, Aider, pi, Qwen Code, and Hermes Agent turn a tool-calling LLM into a coding agent in your terminal. `tt launch list` shows which are available on your machine, and the [client launchers guide](https://github.com/tenstorrent/tt-cli/blob/main/docs/client-launchers.md) covers what each one needs and how to connect to a server on another machine.
 * **Watch it in real time** — run `tt-toplike` in a second terminal window. [TT-Toplike](https://docs.tenstorrent.com/tt-toplike/) shows live core activity, power draw, and memory traffic on the chips while they serve requests.
 * **Use it as a coding assistant** — the [Coding Assistant with Aider](https://docs.tenstorrent.com/tt-vscode-toolkit/lessons/coding-assistant/) lesson walks through pairing a local endpoint with Aider for on-device pair programming.
-* **Build agents on top of it** — if you have a TT-QuietBox® 2, the [Local AI Agents on QuietBox 2](https://docs.tenstorrent.com/tt-vscode-toolkit/lessons/qb2-local-agents/) lesson covers tool-calling pipelines and multi-agent workflows against your local endpoint.
-* **Generate images and video at scale** — if you have a TT-QuietBox® 2, [TT-Local-Generator](https://docs.tenstorrent.com/tt-local-generator/) runs alongside inference with its own queue and gallery.
+* **Build agents on top of it** — if you have a TT-QuietBox 2, the [Local AI Agents on QuietBox 2](https://docs.tenstorrent.com/tt-vscode-toolkit/lessons/qb2-local-agents/) lesson covers tool-calling pipelines and multi-agent workflows against your local endpoint.
+* **Generate images and video at scale** — if you have a TT-QuietBox 2, [TT-Local-Generator](https://docs.tenstorrent.com/tt-local-generator/) runs alongside inference with its own queue and gallery.
 * **Check supported models** — the [tt-inference-server repository](https://github.com/tenstorrent/tt-inference-server) is the authoritative source for which models are validated on each hardware generation, and the catalog `tt model list` shows is built from it.
 
 ---

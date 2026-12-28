@@ -1,13 +1,13 @@
 ---
 myst:
   html_meta:
-    product-name: Wormhole™ AI Processor
+    product-name: Wormhole AI Processor
     technology-concepts: PCIe, active cooling, passive cooling, GDDR6, ASIC, firmware
     document-type: FAQ and Troubleshooting
 ---
 
 # FAQ and Troubleshooting
-This document assists Tenstorrent users in resolving common issues encountered with Wormhole™ AI Processors. It provides solutions and directs users to appropriate support resources.
+This document assists Tenstorrent users in resolving common issues encountered with Wormhole AI Processors. It provides solutions and directs users to appropriate support resources.
 
 ## **What PSU and Connector should I use to connect my Wormhole card?**
 

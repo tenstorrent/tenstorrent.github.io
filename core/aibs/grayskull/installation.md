@@ -1,6 +1,6 @@
 # Hardware Installation
 
-Follow these instructions to install your Tenstorrent Grayskull™ e75/e150 Tensix Processor add-in board.
+Follow these instructions to install your Tenstorrent Grayskull e75/e150 Tensix Processor add-in board.
 
 1. [Pre-Installation](#pre-installation)
 2. System Installation

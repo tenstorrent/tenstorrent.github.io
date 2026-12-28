@@ -1,12 +1,12 @@
 ---
-product-name: TT-Metalium™, TT-NN™, TT-Forge™, Tensix core
+product-name: TT-Metalium, TT-NN, TT-Forge, Tensix core
 technology-concepts: Machine Learning, High-Performance Computing, Neural Networks, Compilers, Multi-Level Intermediate Representation (MLIR), RISC-V, Network-on-Chip (NoC), Kernels, Jax, TensorFlow, PyTorch
 document-type: Explanation
 ---
 
 # Building with Tenstorrent Software
 
-This document provides developers and researchers with an overview of the main components of the Tenstorrent software stack: TT-Metalium™, TT-NN™, and TT-Forge™. You will learn about each tool's purpose, use cases, and where to find its source code. If you are looking for how to operate your Tenstorrent hardware instead, such as installing the system software and serving models, see [Operating Tenstorrent Software](./operating-tt-software.md).
+This document provides developers and researchers with an overview of the main components of the Tenstorrent software stack: TT-Metalium, TT-NN, and TT-Forge. You will learn about each tool's purpose, use cases, and where to find its source code. If you are looking for how to operate your Tenstorrent hardware instead, such as installing the system software and serving models, see [Operating Tenstorrent Software](./operating-tt-software.md).
 
 ---
 
@@ -69,23 +69,23 @@ This document provides developers and researchers with an overview of the main c
 <div class="software-stack-container">
   <div class="software-stack-content">
 
-## TT-Forge™: The MLIR-Based Compiler
+## TT-Forge: The MLIR-Based Compiler
 
-TT-Forge™ is Tenstorrent's Multi-Level Intermediate Representation (MLIR)-based compiler. It bridges high-level machine learning frameworks with the Tenstorrent software stack.
+TT-Forge is Tenstorrent's Multi-Level Intermediate Representation (MLIR)-based compiler. It bridges high-level machine learning frameworks with the Tenstorrent software stack.
 
-Interact with TT-Forge™ to compile models from frameworks such as [PyTorch](https://pytorch.org), [JAX](https://docs.jax.dev/en/latest/), and [TensorFlow](https://www.tensorflow.org) for execution on Tenstorrent hardware. It offers an automated, general path to run many types of model architectures without requiring custom kernel development. TT-Forge™ integrates with and lowers to TT-Metalium for hardware execution.
+Interact with TT-Forge to compile models from frameworks such as [PyTorch](https://pytorch.org), [JAX](https://docs.jax.dev/en/latest/), and [TensorFlow](https://www.tensorflow.org) for execution on Tenstorrent hardware. It offers an automated, general path to run many types of model architectures without requiring custom kernel development. TT-Forge integrates with and lowers to TT-Metalium for hardware execution.
 
 The main project is located in the [tt-forge](https://github.com/tenstorrent/tt-forge) GitHub repository.
 
 ---
 
-## TT-NN™: A Python & C++ Neural Network OP library
+## TT-NN: A Python & C++ Neural Network OP library
 
-TT-NN™ is a library of neural network operations that provides a user-friendly interface for running models on Tenstorrent hardware. It is designed to be intuitive for developers familiar with [PyTorch](https://pytorch.org).
+TT-NN is a library of neural network operations that provides a user-friendly interface for running models on Tenstorrent hardware. It is designed to be intuitive for developers familiar with [PyTorch](https://pytorch.org).
 
-Interact with TT-NN™ to run AI models using a familiar, high-level Python API without managing the complexities of the underlying hardware. TT-NN™ builds upon TT-Metalium™ and provides a stable set of pre-packaged, optimized operations. It is also available with a C++ API.
+Interact with TT-NN to run AI models using a familiar, high-level Python API without managing the complexities of the underlying hardware. TT-NN builds upon TT-Metalium and provides a stable set of pre-packaged, optimized operations. It is also available with a C++ API.
 
-The TT-NN™ library is part of the [tt-metal](https://github.com/tenstorrent/tt-metal) GitHub repository.
+The TT-NN library is part of the [tt-metal](https://github.com/tenstorrent/tt-metal) GitHub repository.
 
   </div>
   <div class="software-stack-image">
@@ -97,11 +97,11 @@ The TT-NN™ library is part of the [tt-metal](https://github.com/tenstorrent/tt
 
 ---
 
-## TT-Metalium™: Programming Tenstorrent Hardware
+## TT-Metalium: Programming Tenstorrent Hardware
 
-TT-Metalium™ is the low-level, open-source software development kit (SDK) that provides developers direct access to Tenstorrent hardware. It is a bare-metal programming environment designed for users who must write custom C++ kernels for machine learning or other high-performance computing workloads.
+TT-Metalium is the low-level, open-source software development kit (SDK) that provides developers direct access to Tenstorrent hardware. It is a bare-metal programming environment designed for users who must write custom C++ kernels for machine learning or other high-performance computing workloads.
 
-Interact with TT-Metalium™ when you require complete control over the hardware to optimize code for performance, explicitly manage memory, or implement novel operations not found in standard libraries. This environment exposes the RISC-V processors, the Network-on-Chip (NoC), and the matrix and vector engines within each Tensix core.
+Interact with TT-Metalium when you require complete control over the hardware to optimize code for performance, explicitly manage memory, or implement novel operations not found in standard libraries. This environment exposes the RISC-V processors, the Network-on-Chip (NoC), and the matrix and vector engines within each Tensix core.
 
 The main project is available in the [tt-metal](https://github.com/tenstorrent/tt-metal) GitHub repository.
 
@@ -113,7 +113,7 @@ Once you have the software stack installed, these are the primary entry points f
 
 * **[Tenstorrent CLI](./operating-tt-software.md)** — `tt serve <model>` serves any model validated for your hardware as an OpenAI-compatible endpoint, running TT-Inference-Server for catalog models and [tt-model-manager](https://github.com/tenstorrent/tt-model-manager) for community bundles, and handling the container, weights, and configuration.
 * **[TT-Inference-Server](https://github.com/tenstorrent/tt-inference-server)** — manages Docker containers, model downloads, and serving configuration, and provides an OpenAI-compatible API endpoint. It is the authoritative source for which models are validated on each hardware generation.
-* **[TT-Forge Models](https://github.com/tenstorrent/tt-forge-models)** — the catalog of models that have been validated against TT-Forge™. The starting point when compiling a PyTorch, ONNX, or JAX model against the stack.
+* **[TT-Forge Models](https://github.com/tenstorrent/tt-forge-models)** — the catalog of models that have been validated against TT-Forge. The starting point when compiling a PyTorch, ONNX, or JAX model against the stack.
 * **[TT-Studio](https://github.com/tenstorrent/tt-studio)** — a web interface that serves the same catalog for users who prefer a point-and-click model deployment flow.
 
 For monitoring your hardware while models run, [TT-Toplike](https://docs.tenstorrent.com/tt-toplike/) reads power, temperature, and core activity in real time from the chips.

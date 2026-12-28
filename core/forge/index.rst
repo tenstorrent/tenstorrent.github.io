@@ -1,7 +1,7 @@
-TT-Forge™
+TT-Forge
 =======================================
 
-TT-Forge™ is Tenstorrent's end-to-end compiler stack.
+TT-Forge is Tenstorrent's end-to-end compiler stack.
 It consists of frontends (TT-XLA, TT-Forge-ONNX), a middle and backend compiler (TT-MLIR),
 and a cookbook for model fine-tuning and training experiments on Tenstorrent hardware (TT-Blacksmith).
 

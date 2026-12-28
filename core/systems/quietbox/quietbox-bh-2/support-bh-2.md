@@ -19,7 +19,7 @@ The list is filtered to the hardware `tt` detects. `tt model info <model>` repor
 Don’t see your model supported? Submit a support ticket to chat with us. We may be able to help you bring your model up using the Tenstorrent software stack or point you to ongoing work.
 
 ### What Are the Specifications of the TT-QuietBox 2?
-TT-QuietBox 2 is a liquid-cooled desktop workstation built around the Blackhole® ASIC, with integrated CPU, memory, storage, and networking suitable for AI development workloads.
+TT-QuietBox 2 is a liquid-cooled desktop workstation built around the Blackhole ASIC, with integrated CPU, memory, storage, and networking suitable for AI development workloads.
 
 For full details (processor configuration, memory, storage, power requirements, dimensions, etc.), see the [Specifications page of the TT-QuietBox 2 documentation](./specifications.md).
 
