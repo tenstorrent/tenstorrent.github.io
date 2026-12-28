@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 project = 'Home'
-copyright = '2026, Tenstorrent Holdings Inc.'
+copyright = '2026, Tenstorrent AI ULC'
 author = 'Tenstorrent'
 release = '1.0'
 
@@ -96,6 +96,37 @@ html_context = {
     "search_site_base_url": _BASE,
 }
 
+import subprocess
+
+
+def _git_last_updated(app, pagename, templatename, context, doctree):
+    """Set last_updated from the page's last git commit date instead of build time."""
+    if not pagename:
+        return
+    try:
+        paths = [app.env.doc2path(pagename)]
+    except Exception:
+        return
+    if pagename == "index":
+        home_tpl = os.path.join(app.srcdir, "_templates", "home.html")
+        if os.path.exists(home_tpl):
+            paths.append(home_tpl)
+    try:
+        res = subprocess.run(
+            ["git", "log", "-1", "--format=%cd", "--date=format:%b %d, %Y", "--", *paths],
+            cwd=app.srcdir,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        date = res.stdout.strip()
+        if date:
+            context["last_updated"] = date
+    except OSError:
+        pass
+
+
 def setup(app):
     app.add_css_file("tt_theme.css")
     app.add_css_file("home.css")
+    app.connect("html-page-context", _git_last_updated)

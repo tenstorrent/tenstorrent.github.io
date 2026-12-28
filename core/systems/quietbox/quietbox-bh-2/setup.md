@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    product-name: TT-QuietBox Blackhole®, Blackhole® Networked AI Processor, Tensix core  
+    product-name: TT-QuietBox Blackhole, Blackhole Networked AI Processor, Tensix core  
     technology-concepts: PCIe, QSFP-DD, Installation, Setup, Electrostatic Discharge (ESD), Basic Input/Output System (BIOS)  
     document-type: Task-Based Guide (How-To)
 ---
@@ -66,7 +66,7 @@ myst:
 
 # Hardware and Software Setup
 
-This guide shows users how to safely unbox, setup hardware, and install software on a TT-QuietBox<sup>®</sup> 2 (Blackhole<sup>®</sup>) workstation.
+This guide shows users how to safely unbox, setup hardware, and install software on a TT-QuietBox 2 (Blackhole) workstation.
 
 ## Before You Begin
 
@@ -341,7 +341,7 @@ Qwen3-32B comes pre-loaded on your TT-QuietBox 2. Downloading other models can t
 
   <div class="qb2-next-hero">
     <h3>&#128640; Your TT-QuietBox 2 is Ready. Now the Fun Begins.</h3>
-    <p>Four Blackhole&trade; chips, 480 Tensix cores, and 128&nbsp;GB of memory are sitting on your desk, with no token quotas or rate limits. We've packed in a boatload of content to put it to work. Start with the welcome guide for hands-on, interactive lessons across the whole Tenstorrent ecosystem.</p>
+    <p>Four Blackhole chips, 480 Tensix cores, and 128&nbsp;GB of memory are sitting on your desk, with no token quotas or rate limits. We've packed in a boatload of content to put it to work. Start with the welcome guide for hands-on, interactive lessons across the whole Tenstorrent ecosystem.</p>
     <a class="qb2-next-btn" href="welcome.html">Open the welcome guide &rarr;</a>
   </div>
 

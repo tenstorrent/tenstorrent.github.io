@@ -10,12 +10,12 @@ myst:
 
 This guide takes you from a fresh Tenstorrent system to one that is ready to run models. You will install the Tenstorrent CLI, `tt`, use it to update your system to the latest stable Tenstorrent software, and confirm your hardware is visible.
 
-`tt` is the primary interface for operating your Tenstorrent hardware. If you want to develop against Tenstorrent's open-source repositories instead, start with [TT-Metalium™](https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/), [TT-NN™](https://docs.tenstorrent.com/tt-metal/latest/ttnn/), or {doc}`TT-Forge™ <../forge/index>`.
+`tt` is the primary interface for operating your Tenstorrent hardware. If you want to develop against Tenstorrent's open-source repositories instead, start with [TT-Metalium](https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/), [TT-NN](https://docs.tenstorrent.com/tt-metal/latest/ttnn/), or {doc}`TT-Forge <../forge/index>`.
 
 ## **Before You Begin**
 
 :::{note}
-Setting up your new TT-QuietBox® 2? Follow the [Setup Guide](../systems/quietbox/quietbox-bh-2/setup.md).
+Setting up your new TT-QuietBox 2? Follow the [Setup Guide](../systems/quietbox/quietbox-bh-2/setup.md).
 :::
 
 Before you begin, ensure your host machine meets the following prerequisites:
@@ -64,7 +64,7 @@ If you already use [pipx](https://pipx.pypa.io/), it works too. Install `tt` wit
 ## **Step 1: Install the Tenstorrent CLI**
 
 :::{note}
-If you're starting with a fresh TT-QuietBox® 2, we automatically install the Tenstorrent CLI for you. To check, run `tt --version` in your terminal. If you get a response, move to [Step 2](#step-2-install-the-software-stack-with-tt-update) below.
+If you're starting with a fresh TT-QuietBox 2, we automatically install the Tenstorrent CLI for you. To check, run `tt --version` in your terminal. If you get a response, move to [Step 2](#step-2-install-the-software-stack-with-tt-update) below.
 :::
 
 Install `tt` as a `uv` tool and make sure it is on your `PATH`:
@@ -257,9 +257,9 @@ You now have the full stack installed. From here, pick the part of the stack tha
 * **Deploy LLMs in production** by following [Serve in Production](./serve-models.md#step-4-serve-in-production), which runs a vLLM endpoint directly from [TT-Inference-Server](https://github.com/tenstorrent/tt-inference-server), the serving engine behind `tt serve`.
 * **Monitor your hardware** with `tt smi` for a status snapshot, or [TT-Toplike](https://docs.tenstorrent.com/tt-toplike/) for a live view of power, temperature, and core activity while a model serves requests.
 * **Use a web interface** with [TT-Studio](https://github.com/tenstorrent/tt-studio), started through `tt serve <model> --studio`.
-* **Understand the software stack**, including how TT-Forge™, TT-NN™, and TT-Metalium™ relate to each other, in [Building with Tenstorrent Software](./tt-software-stack.md).
-* **Compile your own PyTorch, JAX, or ONNX models** with {doc}`TT-Forge™ <../forge/index>`.
-* **Run and build models in Python** with [TT-NN™](https://docs.tenstorrent.com/tt-metal/latest/ttnn/), or **write custom kernels** with [TT-Metalium™](https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/). `tt update` also installed a `tt-metalium` command that opens a shell inside the TT-Metalium container, with your home directory mounted and TT-NN ready to import; the image, about 4.5 GB, is pulled the first time you run it. Start with the [Metalium guide](https://github.com/tenstorrent/tt-metal/blob/main/METALIUM_GUIDE.md) to learn about the architecture.
+* **Understand the software stack**, including how TT-Forge, TT-NN, and TT-Metalium relate to each other, in [Building with Tenstorrent Software](./tt-software-stack.md).
+* **Compile your own PyTorch, JAX, or ONNX models** with {doc}`TT-Forge <../forge/index>`.
+* **Run and build models in Python** with [TT-NN](https://docs.tenstorrent.com/tt-metal/latest/ttnn/), or **write custom kernels** with [TT-Metalium](https://docs.tenstorrent.com/tt-metal/latest/tt-metalium/). `tt update` also installed a `tt-metalium` command that opens a shell inside the TT-Metalium container, with your home directory mounted and TT-NN ready to import; the image, about 4.5 GB, is pulled the first time you run it. Start with the [Metalium guide](https://github.com/tenstorrent/tt-metal/blob/main/METALIUM_GUIDE.md) to learn about the architecture.
 * **Learn by building** with the hands-on lessons in the [TT VS Code Toolkit](https://docs.tenstorrent.com/tt-vscode-toolkit/).
 
 ---

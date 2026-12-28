@@ -1,20 +1,20 @@
 ---
 myst:
   html_meta:
-    product-name: Wormhole™ n150d, n150s, n300d, n300s, Tensix Processor
+    product-name: Wormhole n150d, n150s, n300d, n300s, Tensix Processor
     technology-concepts: PCIe, QSFP-DD, Warp 100 Bridge, Active Cooling Kit, Installation, Setup, Specifications, Electrostatic Discharge (ESD)
     document-type: Product Guide
 ---
 
-# Wormhole™ PCIe Cards
+# Wormhole PCIe Cards
 
-This page covers everything for the Tenstorrent Wormhole™ n150d/n150s/n300d/n300s
+This page covers everything for the Tenstorrent Wormhole n150d/n150s/n300d/n300s
 PCIe add-in boards: how to install them and their full hardware specifications.
 Use the page navigation on the right to jump between sections.
 
 ## Hardware Installation
 
-Follow these instructions to install your Tenstorrent Wormhole™ n150d/n150s/n300d/n300s add-in board.
+Follow these instructions to install your Tenstorrent Wormhole n150d/n150s/n300d/n300s add-in board.
 
 1. [Pre-Installation](#pre-installation)
 2. System Installation
@@ -75,9 +75,9 @@ Instructions on how to set up software on your n150d/n150s/n300d/n300s are avail
 
 ## Specifications/Requirements
 
-### Wormhole™ PCIe Cards
+### Wormhole PCIe Cards
 
-The Wormhole™ n150d, n150s, n300d, and n300s Tensix Processor add-in boards are built using the Tenstorrent Wormhole™ Tensix Processor:
+The Wormhole n150d, n150s, n300d, and n300s Tensix Processor add-in boards are built using the Tenstorrent Wormhole Tensix Processor:
 
 - **Tensix Core Count:** 80
 - **SRAM:** 120 MB (1.5 MB per Tensix Core)
@@ -90,7 +90,7 @@ The Wormhole™ n150d, n150s, n300d, and n300s Tensix Processor add-in boards ar
 | Specification                       | n150d                                             | n150s                                             | n300d                                             | n300s                                             |
 | ----------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
 | Part Number                         | TC-02002                                          | TC-02001                                          | TC-02004                                          | TC-02003                                          |
-| Wormhole™ ASICs                     | 1                                                 | 1                                                 | 2                                                 | 2                                                 |
+| Wormhole ASICs                     | 1                                                 | 1                                                 | 2                                                 | 2                                                 |
 | Tensix Cores                        | 72                                                | 72                                                | 128 (64 per ASIC)                                 | 128 (64 per ASIC)                                 |
 | AI Clock                            | 1 GHz                                             | 1 GHz                                             | 1 GHz                                             | 1 GHz                                             |
 | SRAM                                | 108 MB                                            | 108 MB                                            | 192 MB (96 MB per ASIC)                           | 192 MB (96 MB per ASIC)                           |
@@ -109,7 +109,7 @@ The Wormhole™ n150d, n150s, n300d, and n300s Tensix Processor add-in boards ar
 | Dimensions (WxDxH)                  | 52.2mm x 256mm x 111mm                            | 36mm x 254mm x 111mm                              | 52.2mm x 256mm x 111mm                            | 36mm x 254mm x 111mm                              |
 | Dimensions (w/ Cooling Kit) (WxDxH) | N/A                                               | 36mm x 393.5mm x 114mm                            | N/A                                               | 36mm x 393.5mm x 114mm                            |
 
-**For connecting to Tenstorrent Wormhole™-based cards only.*
+**For connecting to Tenstorrent Wormhole-based cards only.*
 
 ![](./images/wh_dimensions.png)
 
@@ -117,17 +117,17 @@ The Wormhole™ n150d, n150s, n300d, and n300s Tensix Processor add-in boards ar
 
 ### Connectivity
 
-Wormhole™ cards include two different methods for interconnecting cards. *(n150s/n300s pictured; n150d and n300d will have the same ports and bridges.)*
+Wormhole cards include two different methods for interconnecting cards. *(n150s/n300s pictured; n150d and n300d will have the same ports and bridges.)*
 
 ![](./images/wh_portspec.png)
 
-The Warp 100 notches are for attaching internal [Warp 100 bridges](warp100.md) between Wormhole™ cards.
+The Warp 100 notches are for attaching internal [Warp 100 bridges](warp100.md) between Wormhole cards.
 
-The two QSFP-DD ports are active and support 200G connectivity between cards and/or Wormhole™-based systems/servers.
+The two QSFP-DD ports are active and support 200G connectivity between cards and/or Wormhole-based systems/servers.
 
 ### Data Precision Formats
 
-The Wormhole™ Tensix Processor supports the following data precision formats:
+The Wormhole Tensix Processor supports the following data precision formats:
 
 | Format               | Bit Depth                                   |
 | -------------------- | ------------------------------------------- |
@@ -158,7 +158,7 @@ The Wormhole™ Tensix Processor supports the following data precision formats:
 
 ### Environment Specifications
 
-The Wormhole™ Tensix Processor add-in boards are designed to meet these environmental specifications:
+The Wormhole Tensix Processor add-in boards are designed to meet these environmental specifications:
 
 | Specification                         | Requirement               |
 | ------------------------------------- | ------------------------- |

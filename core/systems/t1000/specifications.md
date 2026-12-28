@@ -14,7 +14,7 @@ The Tenstorrent T1000 Desktop Workstation system package includes:
 | **CPU**                           | Intel® Xeon® Silver 4316<br />(20C/40T, up to 3.4 GHz, 150W, [Ark](https://ark.intel.com/content/www/us/en/ark/products/215270/intel-xeon-silver-4316-processor-30m-cache-2-30-ghz.html)) |
 | **Memory**                        | 32 GB (4x8 GB) DDR4-3200 ECC RDIMM (0 Slots Free)            |
 | **Storage**                       | 960 GB M.2 22110 NVMe PCIe 4.0 x4                            |
-| **Tensix Processor**              | Tenstorrent Wormhole™ n150s Tensix Processor                 |
+| **Tensix Processor**              | Tenstorrent Wormhole n150s Tensix Processor                 |
 | **Host System Connectivity**      | 2x RJ45 10GBase-T, 4x USB 2.0, 5x USB 3.2 Gen 1, 1x VGA, 2x COM |
 | **Tensix Processor Connectivity** | 2x QSFP-DD Active 200G<br />*Connects to other Wormhole Tensix Processors only.* |
 | **Power Supply**                  | 1U 800W Gold Level                                           |

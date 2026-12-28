@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    product-name: TT-QuietBox Blackhole®, Blackhole® AI Processor
+    product-name: TT-QuietBox Blackhole, Blackhole AI Processor
     technology-concepts: featured models, LLM inference, tt serve, benchmarks, quantization
     document-type: Reference
 ---
@@ -16,7 +16,7 @@ myst:
 
 # TT-QuietBox 2 Featured Models
 
-Model support for the TT-QuietBox<sup>®</sup> 2 (Blackhole<sup>®</sup>) is being updated daily. These are a few models we'd recommend trying out.
+Model support for the TT-QuietBox 2 (Blackhole) is being updated daily. These are a few models we'd recommend trying out.
 
 ## Get started
 

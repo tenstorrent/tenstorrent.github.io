@@ -10,7 +10,7 @@ myst:
 
 This guide outlines requirements and recommendations for assembling a host system for any number of Blackhole p150a and p150b PCIe cards. You will learn which motherboard characteristics cause fitment and bandwidth problems, how to budget PCIe lanes across one or more cards, what to verify in a case and power supply, and how to avoid driver issues on Ubuntu.
 
-This guide covers host system components only. For Blackhole card specifications, see [Blackhole PCIe Cards](index.md). For driver, firmware, and TT-Metalium™ setup once the system is built, see {doc}`Installing Tenstorrent Software </getting-started/README>`.
+This guide covers host system components only. For Blackhole card specifications, see [Blackhole PCIe Cards](index.md). For driver, firmware, and TT-Metalium setup once the system is built, see {doc}`Installing Tenstorrent Software </getting-started/README>`.
 
 :::{important}
 Do not use a p150b for a desktop build. The p150a and p150b share identical specifications, except for cooling solutions. The p150a uses an active cooler and is intended for conventional desktop systems. The p150b uses a passive heatsink and requires the high static pressure, forced air cooling of a rack-mounted server.

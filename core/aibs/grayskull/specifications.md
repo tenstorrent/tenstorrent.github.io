@@ -1,8 +1,8 @@
 # Specifications/Requirements
 
-## Grayskull™ Tensix Processor
+## Grayskull Tensix Processor
 
-The Grayskull™ e75 and e150 Tensix Processor add-in boards are built using the Tenstorrent Grayskull™ Tensix Processor:
+The Grayskull e75 and e150 Tensix Processor add-in boards are built using the Tenstorrent Grayskull Tensix Processor:
 
 - **Tensix Core Count:** 120
 - **SRAM:** 120 MB (1MB per Tensix Core)
@@ -71,7 +71,7 @@ The e75/e150 support the following data precision formats:
 
 ## Environment Specifications
 
-The Grayskull™ e75 and e150 Tensix Processor add-in boards are designed to meet these environmental specifications:
+The Grayskull e75 and e150 Tensix Processor add-in boards are designed to meet these environmental specifications:
 
 | Specification                         | Requirement               |
 | ------------------------------------- | ------------------------- |

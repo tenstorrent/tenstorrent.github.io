@@ -2,8 +2,8 @@
 
 This section contains information about add-in boards and accessories.
 
-- [Grayskull™ e75/e150 AI Graph Processor](./grayskull/README.md)
-- [Wormhole™ n150s/n300s AI Graph Processor](./wormhole/README.md)
+- [Grayskull e75/e150 AI Graph Processor](./grayskull/README.md)
+- [Wormhole n150s/n300s AI Graph Processor](./wormhole/README.md)
 - [Active Cooling Kit](./ack.md)
 - [Warp 100 Bridge](.\warp100.md)
 
@@ -14,7 +14,7 @@ This section contains information about add-in boards and accessories.
 | Specification                        | e75                                         | e150                               | n150s                                   | n300s                                   | n300d                                   |
 | ------------------------------------ | ------------------------------------------- | ---------------------------------- | --------------------------------------- | --------------------------------------- | --------------------------------------- |
 | Part Number                          | TC-01001                                    | TC-01002                           | TC-02001                                | TC-02003                                | TC-02004                                |
-| ASIC(s)                              | Grayskull™                                  | Grayskull™                         | Wormhole™                               | 2x Wormhole™                            | 2x Wormhole™                            |
+| ASIC(s)                              | Grayskull                                  | Grayskull                         | Wormhole                               | 2x Wormhole                            | 2x Wormhole                            |
 | Tensix Cores                         | 96                                          | 120                                | 72                                      | 128 (64 per ASIC)                       | 128 (64 per ASIC)                       |
 | AI Clock                             | 1 GHz                                       | 1.2 GHz                            | 1 GHz                                   | 1 GHz                                   | 1 GHz                                   |
 | SRAM                                 | 96MB                                        | 120MB                              | 108MB                                   | 192MB (96MB per ASIC)                   | 192MB (96MB per ASIC)                   |
@@ -36,7 +36,7 @@ This section contains information about add-in boards and accessories.
 
 ## Data Precision Format Support
 
-| Format                        | Abbr. | Grayskull™ (e75/e150) | Wormhole™ (n150s/n300s/n300d) |
+| Format                        | Abbr. | Grayskull (e75/e150) | Wormhole (n150s/n300s/n300d) |
 | ----------------------------- | ----- | --------------------- | ----------------------------- |
 | Floating Point (8-bit)        | FP8   | Yes                   | Yes                           |
 | Floating Point (16-bit)       | FP16  | Yes                   | Yes                           |
